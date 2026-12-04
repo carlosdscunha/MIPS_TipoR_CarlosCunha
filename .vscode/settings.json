@@ -1,0 +1,22 @@
+{
+    "latex-workshop.latex.outDir": "%DIR%",
+    "latex-workshop.latex.auxDir": "/home/carlos/tmp_vscode/mips_aux",
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%DIR%",
+                "-auxdir=/home/carlos/tmp_vscode/mips_aux",
+                "%DOC%"
+            ],
+            "env": {
+                "TMPDIR": "/home/carlos/tmp_vscode"
+            }
+        }
+    ]
+}
