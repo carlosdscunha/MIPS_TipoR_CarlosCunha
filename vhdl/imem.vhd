@@ -1,12 +1,11 @@
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-use IEEE.NUMERIC_STD.ALL;
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 entity imem is
-
     port (
-        addr : in  std_logic_vector(7 downto 0);
-        rd   : out std_logic_vector(31 downto 0)
+        addr : in std_logic_vector(7 downto 0);
+        RD   : out std_logic_vector(31 downto 0)
     );
 end entity;
 
@@ -18,7 +17,7 @@ architecture behavioral of imem is
     -- ========================================================
     -- AVALIAÇÃO DO MIF PELO SINTETIZADOR DO QUARTUS
     -- ========================================================
-    attribute ram_init_file : string;
+    attribute ram_init_file        : string;
     attribute ram_init_file of RAM : signal is "memfile.mif";
 
 begin

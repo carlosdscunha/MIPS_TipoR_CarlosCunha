@@ -1,5 +1,5 @@
 Analysis & Synthesis report for mips
-Fri Dec  4 00:05:35 2026
+Fri Dec  4 20:13:33 2026
 Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
 
 
@@ -10,7 +10,13 @@ Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edit
   2. Analysis & Synthesis Summary
   3. Analysis & Synthesis Settings
   4. Parallel Compilation
-  5. Analysis & Synthesis Messages
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Port Connectivity Checks: "alu:mainalu"
+ 10. Elapsed Time Per Partition
+ 11. Analysis & Synthesis Messages
 
 
 
@@ -36,20 +42,24 @@ applicable agreement for further details.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Failed - Fri Dec  4 00:05:35 2026               ;
+; Analysis & Synthesis Status        ; Successful - Fri Dec  4 20:13:33 2026           ;
 ; Quartus II 32-bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
 ; Revision Name                      ; mips                                            ;
 ; Top-level Entity Name              ; mips                                            ;
-; Family                             ; Cyclone II                                      ;
-; Total logic elements               ; N/A until Partition Merge                       ;
-;     Total combinational functions  ; N/A until Partition Merge                       ;
-;     Dedicated logic registers      ; N/A until Partition Merge                       ;
-; Total registers                    ; N/A until Partition Merge                       ;
-; Total pins                         ; N/A until Partition Merge                       ;
-; Total virtual pins                 ; N/A until Partition Merge                       ;
-; Total memory bits                  ; N/A until Partition Merge                       ;
-; Embedded Multiplier 9-bit elements ; N/A until Partition Merge                       ;
-; Total PLLs                         ; N/A until Partition Merge                       ;
+; Family                             ; Cyclone IV GX                                   ;
+; Total logic elements               ; 0                                               ;
+;     Total combinational functions  ; 0                                               ;
+;     Dedicated logic registers      ; 0                                               ;
+; Total registers                    ; 0                                               ;
+; Total pins                         ; 132                                             ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total GXB Receiver Channel PCS     ; 0                                               ;
+; Total GXB Receiver Channel PMA     ; 0                                               ;
+; Total GXB Transmitter Channel PCS  ; 0                                               ;
+; Total GXB Transmitter Channel PMA  ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
 +------------------------------------+-------------------------------------------------+
 
 
@@ -58,9 +68,8 @@ applicable agreement for further details.
 +----------------------------------------------------------------------------+--------------------+--------------------+
 ; Option                                                                     ; Setting            ; Default Value      ;
 +----------------------------------------------------------------------------+--------------------+--------------------+
-; Device                                                                     ; EP2C5T144C8        ;                    ;
 ; Top-level entity name                                                      ; mips               ; mips               ;
-; Family name                                                                ; Cyclone II         ; Cyclone IV GX      ;
+; Family name                                                                ; Cyclone IV GX      ; Cyclone IV GX      ;
 ; Use smart compilation                                                      ; Off                ; Off                ;
 ; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
 ; Enable compact report table                                                ; Off                ; Off                ;
@@ -99,12 +108,14 @@ applicable agreement for further details.
 ; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
 ; Auto ROM Replacement                                                       ; On                 ; On                 ;
 ; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
 ; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
 ; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
 ; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
 ; Strict RAM Replacement                                                     ; Off                ; Off                ;
 ; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
 ; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
 ; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
 ; Auto Resource Sharing                                                      ; Off                ; Off                ;
 ; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
@@ -112,7 +123,7 @@ applicable agreement for further details.
 ; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
 ; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
 ; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
-; Timing-Driven Synthesis                                                    ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
 ; Report Parameter Settings                                                  ; On                 ; On                 ;
 ; Report Source Assignments                                                  ; On                 ; On                 ;
 ; Report Connectivity Checks                                                 ; On                 ; On                 ;
@@ -149,15 +160,88 @@ Parallel compilation was disabled, but you have multiple processors available. E
 +----------------------------+--------+
 
 
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                      ;
++----------------------------------+-----------------+-----------------+------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                               ; Library ;
++----------------------------------+-----------------+-----------------+------------------------------------------------------------+---------+
+; mips.vhd                         ; yes             ; User VHDL File  ; /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips.vhd ;         ;
+; alu.vhd                          ; yes             ; User VHDL File  ; /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/alu.vhd  ;         ;
++----------------------------------+-----------------+-----------------+------------------------------------------------------------+---------+
+
+
++---------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary ;
++--------------------------+------------------+
+; Resource                 ; Usage            ;
++--------------------------+------------------+
+; I/O pins                 ; 132              ;
+; DSP block 9-bit elements ; 0                ;
+; Maximum fan-out node     ; clk              ;
+; Maximum fan-out          ; 1                ;
+; Total fan-out            ; 132              ;
+; Average fan-out          ; 0.50             ;
++--------------------------+------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                     ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+---------------------+--------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; DSP 36x36 ; Pins ; Virtual Pins ; Full Hierarchy Name ; Library Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+---------------------+--------------+
+; |mips                      ; 0 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0         ; 132  ; 0            ; |mips               ; work         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+-----------+------+--------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "alu:mainalu"                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; aluresult ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
 +-------------------------------+
 ; Analysis & Synthesis Messages ;
 +-------------------------------+
 Info: *******************************************************************
 Info: Running Quartus II 32-bit Analysis & Synthesis
     Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
-    Info: Processing started: Fri Dec  4 00:05:34 2026
+    Info: Processing started: Fri Dec  4 20:13:30 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off mips -c mips
 Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 2 design units, including 1 entities, in source file controller.vhd
+    Info (12022): Found design unit 1: controller-struct
+    Info (12023): Found entity 1: controller
+Info (12021): Found 2 design units, including 1 entities, in source file imem.vhd
+    Info (12022): Found design unit 1: imem-behavioral
+    Info (12023): Found entity 1: imem
 Info (12021): Found 2 design units, including 1 entities, in source file mips.vhd
     Info (12022): Found design unit 1: mips-Behavioral
     Info (12023): Found entity 1: mips
@@ -188,11 +272,159 @@ Info (12021): Found 2 design units, including 1 entities, in source file aludec.
 Info (12021): Found 2 design units, including 1 entities, in source file regfile.vhd
     Info (12022): Found design unit 1: regfile-behave
     Info (12023): Found entity 1: regfile
-Error (10476): VHDL error at regfile.vhd(22): type of identifier "wa3" does not agree with its usage as "integer" type File: /home/carlos/projects/MIPS_TipoR _CarlosCunha/vhdl/regfile.vhd Line: 22
-Error: Quartus II 32-bit Analysis & Synthesis was unsuccessful. 1 error, 1 warning
-    Error: Peak virtual memory: 358 megabytes
-    Error: Processing ended: Fri Dec  4 00:05:35 2026
-    Error: Elapsed time: 00:00:01
-    Error: Total CPU time (on all processors): 00:00:01
+Info (12127): Elaborating entity "mips" for the top level hierarchy
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(7): used implicit default value for signal "Result" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(7): used implicit default value for signal "WriteData" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(9): used implicit default value for signal "PC" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(9): used implicit default value for signal "PCBranch" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(91): used implicit default value for signal "SrcA" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(91): used implicit default value for signal "SrcB" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Warning (10036): Verilog HDL or VHDL warning at mips.vhd(91): object "ALUResult" assigned a value but never read
+Warning (10541): VHDL Signal Declaration warning at mips.vhd(92): used implicit default value for signal "ALUControl" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations.
+Info (12128): Elaborating entity "alu" for hierarchy "alu:mainalu"
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "Result[0]" is stuck at GND
+    Warning (13410): Pin "Result[1]" is stuck at GND
+    Warning (13410): Pin "Result[2]" is stuck at GND
+    Warning (13410): Pin "Result[3]" is stuck at GND
+    Warning (13410): Pin "Result[4]" is stuck at GND
+    Warning (13410): Pin "Result[5]" is stuck at GND
+    Warning (13410): Pin "Result[6]" is stuck at GND
+    Warning (13410): Pin "Result[7]" is stuck at GND
+    Warning (13410): Pin "Result[8]" is stuck at GND
+    Warning (13410): Pin "Result[9]" is stuck at GND
+    Warning (13410): Pin "Result[10]" is stuck at GND
+    Warning (13410): Pin "Result[11]" is stuck at GND
+    Warning (13410): Pin "Result[12]" is stuck at GND
+    Warning (13410): Pin "Result[13]" is stuck at GND
+    Warning (13410): Pin "Result[14]" is stuck at GND
+    Warning (13410): Pin "Result[15]" is stuck at GND
+    Warning (13410): Pin "Result[16]" is stuck at GND
+    Warning (13410): Pin "Result[17]" is stuck at GND
+    Warning (13410): Pin "Result[18]" is stuck at GND
+    Warning (13410): Pin "Result[19]" is stuck at GND
+    Warning (13410): Pin "Result[20]" is stuck at GND
+    Warning (13410): Pin "Result[21]" is stuck at GND
+    Warning (13410): Pin "Result[22]" is stuck at GND
+    Warning (13410): Pin "Result[23]" is stuck at GND
+    Warning (13410): Pin "Result[24]" is stuck at GND
+    Warning (13410): Pin "Result[25]" is stuck at GND
+    Warning (13410): Pin "Result[26]" is stuck at GND
+    Warning (13410): Pin "Result[27]" is stuck at GND
+    Warning (13410): Pin "Result[28]" is stuck at GND
+    Warning (13410): Pin "Result[29]" is stuck at GND
+    Warning (13410): Pin "Result[30]" is stuck at GND
+    Warning (13410): Pin "Result[31]" is stuck at GND
+    Warning (13410): Pin "WriteData[0]" is stuck at GND
+    Warning (13410): Pin "WriteData[1]" is stuck at GND
+    Warning (13410): Pin "WriteData[2]" is stuck at GND
+    Warning (13410): Pin "WriteData[3]" is stuck at GND
+    Warning (13410): Pin "WriteData[4]" is stuck at GND
+    Warning (13410): Pin "WriteData[5]" is stuck at GND
+    Warning (13410): Pin "WriteData[6]" is stuck at GND
+    Warning (13410): Pin "WriteData[7]" is stuck at GND
+    Warning (13410): Pin "WriteData[8]" is stuck at GND
+    Warning (13410): Pin "WriteData[9]" is stuck at GND
+    Warning (13410): Pin "WriteData[10]" is stuck at GND
+    Warning (13410): Pin "WriteData[11]" is stuck at GND
+    Warning (13410): Pin "WriteData[12]" is stuck at GND
+    Warning (13410): Pin "WriteData[13]" is stuck at GND
+    Warning (13410): Pin "WriteData[14]" is stuck at GND
+    Warning (13410): Pin "WriteData[15]" is stuck at GND
+    Warning (13410): Pin "WriteData[16]" is stuck at GND
+    Warning (13410): Pin "WriteData[17]" is stuck at GND
+    Warning (13410): Pin "WriteData[18]" is stuck at GND
+    Warning (13410): Pin "WriteData[19]" is stuck at GND
+    Warning (13410): Pin "WriteData[20]" is stuck at GND
+    Warning (13410): Pin "WriteData[21]" is stuck at GND
+    Warning (13410): Pin "WriteData[22]" is stuck at GND
+    Warning (13410): Pin "WriteData[23]" is stuck at GND
+    Warning (13410): Pin "WriteData[24]" is stuck at GND
+    Warning (13410): Pin "WriteData[25]" is stuck at GND
+    Warning (13410): Pin "WriteData[26]" is stuck at GND
+    Warning (13410): Pin "WriteData[27]" is stuck at GND
+    Warning (13410): Pin "WriteData[28]" is stuck at GND
+    Warning (13410): Pin "WriteData[29]" is stuck at GND
+    Warning (13410): Pin "WriteData[30]" is stuck at GND
+    Warning (13410): Pin "WriteData[31]" is stuck at GND
+    Warning (13410): Pin "zero" is stuck at GND
+    Warning (13410): Pin "overflow" is stuck at GND
+    Warning (13410): Pin "PC[0]" is stuck at GND
+    Warning (13410): Pin "PC[1]" is stuck at GND
+    Warning (13410): Pin "PC[2]" is stuck at GND
+    Warning (13410): Pin "PC[3]" is stuck at GND
+    Warning (13410): Pin "PC[4]" is stuck at GND
+    Warning (13410): Pin "PC[5]" is stuck at GND
+    Warning (13410): Pin "PC[6]" is stuck at GND
+    Warning (13410): Pin "PC[7]" is stuck at GND
+    Warning (13410): Pin "PC[8]" is stuck at GND
+    Warning (13410): Pin "PC[9]" is stuck at GND
+    Warning (13410): Pin "PC[10]" is stuck at GND
+    Warning (13410): Pin "PC[11]" is stuck at GND
+    Warning (13410): Pin "PC[12]" is stuck at GND
+    Warning (13410): Pin "PC[13]" is stuck at GND
+    Warning (13410): Pin "PC[14]" is stuck at GND
+    Warning (13410): Pin "PC[15]" is stuck at GND
+    Warning (13410): Pin "PC[16]" is stuck at GND
+    Warning (13410): Pin "PC[17]" is stuck at GND
+    Warning (13410): Pin "PC[18]" is stuck at GND
+    Warning (13410): Pin "PC[19]" is stuck at GND
+    Warning (13410): Pin "PC[20]" is stuck at GND
+    Warning (13410): Pin "PC[21]" is stuck at GND
+    Warning (13410): Pin "PC[22]" is stuck at GND
+    Warning (13410): Pin "PC[23]" is stuck at GND
+    Warning (13410): Pin "PC[24]" is stuck at GND
+    Warning (13410): Pin "PC[25]" is stuck at GND
+    Warning (13410): Pin "PC[26]" is stuck at GND
+    Warning (13410): Pin "PC[27]" is stuck at GND
+    Warning (13410): Pin "PC[28]" is stuck at GND
+    Warning (13410): Pin "PC[29]" is stuck at GND
+    Warning (13410): Pin "PC[30]" is stuck at GND
+    Warning (13410): Pin "PC[31]" is stuck at GND
+    Warning (13410): Pin "PCBranch[0]" is stuck at GND
+    Warning (13410): Pin "PCBranch[1]" is stuck at GND
+    Warning (13410): Pin "PCBranch[2]" is stuck at GND
+    Warning (13410): Pin "PCBranch[3]" is stuck at GND
+    Warning (13410): Pin "PCBranch[4]" is stuck at GND
+    Warning (13410): Pin "PCBranch[5]" is stuck at GND
+    Warning (13410): Pin "PCBranch[6]" is stuck at GND
+    Warning (13410): Pin "PCBranch[7]" is stuck at GND
+    Warning (13410): Pin "PCBranch[8]" is stuck at GND
+    Warning (13410): Pin "PCBranch[9]" is stuck at GND
+    Warning (13410): Pin "PCBranch[10]" is stuck at GND
+    Warning (13410): Pin "PCBranch[11]" is stuck at GND
+    Warning (13410): Pin "PCBranch[12]" is stuck at GND
+    Warning (13410): Pin "PCBranch[13]" is stuck at GND
+    Warning (13410): Pin "PCBranch[14]" is stuck at GND
+    Warning (13410): Pin "PCBranch[15]" is stuck at GND
+    Warning (13410): Pin "PCBranch[16]" is stuck at GND
+    Warning (13410): Pin "PCBranch[17]" is stuck at GND
+    Warning (13410): Pin "PCBranch[18]" is stuck at GND
+    Warning (13410): Pin "PCBranch[19]" is stuck at GND
+    Warning (13410): Pin "PCBranch[20]" is stuck at GND
+    Warning (13410): Pin "PCBranch[21]" is stuck at GND
+    Warning (13410): Pin "PCBranch[22]" is stuck at GND
+    Warning (13410): Pin "PCBranch[23]" is stuck at GND
+    Warning (13410): Pin "PCBranch[24]" is stuck at GND
+    Warning (13410): Pin "PCBranch[25]" is stuck at GND
+    Warning (13410): Pin "PCBranch[26]" is stuck at GND
+    Warning (13410): Pin "PCBranch[27]" is stuck at GND
+    Warning (13410): Pin "PCBranch[28]" is stuck at GND
+    Warning (13410): Pin "PCBranch[29]" is stuck at GND
+    Warning (13410): Pin "PCBranch[30]" is stuck at GND
+    Warning (13410): Pin "PCBranch[31]" is stuck at GND
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 2 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "clk"
+    Warning (15610): No output dependent on input pin "rst"
+Info (21057): Implemented 132 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 2 input pins
+    Info (21059): Implemented 130 output pins
+Info: Quartus II 32-bit Analysis & Synthesis was successful. 0 errors, 143 warnings
+    Info: Peak virtual memory: 402 megabytes
+    Info: Processing ended: Fri Dec  4 20:13:33 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:03
 
 

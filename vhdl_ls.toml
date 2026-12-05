@@ -1,0 +1,5 @@
+[libraries]
+work.files = [
+    '/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/*.vhd',
+    '/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/*.vhdl'
+]
