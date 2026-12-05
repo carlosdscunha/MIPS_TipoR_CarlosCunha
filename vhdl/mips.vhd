@@ -13,64 +13,64 @@ end mips;
 
 architecture Behavioral of mips is
 
-	component adder is
-		port (
-			a, b : in std_logic_vector(31 downto 0);
-			y    : out std_logic_vector(31 downto 0)
-		);
-	end component;
+	-- component adder is
+	-- 	port (
+	-- 		a, b : in std_logic_vector(31 downto 0);
+	-- 		y    : out std_logic_vector(31 downto 0)
+	-- 	);
+	-- end component;
 
-	component signext is
-		port (
-			a : in std_logic_vector(15 downto 0);
-			y : out std_logic_vector(31 downto 0)
-		);
-	end component;
+	-- component signext is
+	-- 	port (
+	-- 		a : in std_logic_vector(15 downto 0);
+	-- 		y : out std_logic_vector(31 downto 0)
+	-- 	);
+	-- end component;
 
-	component mux2 is
-		generic (width : integer := 8);
-		port (
-			d0, d1 : in std_logic_vector(width - 1 downto 0);
-			s      : in std_logic;
-			y      : out std_logic_vector(width - 1 downto 0)
-		);
-	end component;
+	-- component mux2 is
+	-- 	generic (width : integer := 8);
+	-- 	port (
+	-- 		d0, d1 : in std_logic_vector(width - 1 downto 0);
+	-- 		s      : in std_logic;
+	-- 		y      : out std_logic_vector(width - 1 downto 0)
+	-- 	);
+	-- end component;
 
-	component flopr is
-		generic (width : integer);
-		port (
-			clk, rst : in std_logic;
-			d        : in std_logic_vector(width - 1 downto 0);
-			q        : out std_logic_vector(width - 1 downto 0)
-		);
-	end component;
+	-- component flopr is
+	-- 	generic (width : integer);
+	-- 	port (
+	-- 		clk, rst : in std_logic;
+	-- 		d        : in std_logic_vector(width - 1 downto 0);
+	-- 		q        : out std_logic_vector(width - 1 downto 0)
+	-- 	);
+	-- end component;
 
-	component imem is
-		port (
-			addr : in std_logic_vector(7 downto 0);
-			RD   : out std_logic_vector(31 downto 0)
-		);
-	end component;
+	-- component imem is
+	-- 	port (
+	-- 		addr : in std_logic_vector(7 downto 0);
+	-- 		RD   : out std_logic_vector(31 downto 0)
+	-- 	);
+	-- end component;
 
-	component regfile is
-		port (
-			clk           : in std_logic;
-			WE3           : in std_logic;
-			rA1, rA2, wa3 : in std_logic_vector(4 downto 0);
-			WD3           : in std_logic_vector(31 downto 0);
-			RD1, RD2      : out std_logic_vector(31 downto 0)
-		);
-	end component;
+	-- component regfile is
+	-- 	port (
+	-- 		clk           : in std_logic;
+	-- 		WE3           : in std_logic;
+	-- 		rA1, rA2, wa3 : in std_logic_vector(4 downto 0);
+	-- 		WD3           : in std_logic_vector(31 downto 0);
+	-- 		RD1, RD2      : out std_logic_vector(31 downto 0)
+	-- 	);
+	-- end component;
 
-	component controller is
-		port (
-			Op, Funct          : in std_logic_vector(5 downto 0);
-			MemtoReg, MemWrite : out std_logic;
-			Branch, ALUSrc     : out std_logic;
-			RegDst, RegWrite   : out std_logic;
-			ALUControl         : out std_logic_vector(2 downto 0)
-		);
-	end component;
+	-- component controller is
+	-- 	port (
+	-- 		Op, Funct          : in std_logic_vector(5 downto 0);
+	-- 		MemtoReg, MemWrite : out std_logic;
+	-- 		Branch, ALUSrc     : out std_logic;
+	-- 		RegDst, RegWrite   : out std_logic;
+	-- 		ALUControl         : out std_logic_vector(2 downto 0)
+	-- 	);
+	-- end component;
 
 	component alu is
 		port (
@@ -81,12 +81,12 @@ architecture Behavioral of mips is
 		);
 	end component;
 
-	component sl2 is
-		port (
-			a : in std_logic_vector(31 downto 0);
-			y : out std_logic_vector(31 downto 0)
-		);
-	end component;
+	-- component sl2 is
+	-- 	port (
+	-- 		a : in std_logic_vector(31 downto 0);
+	-- 		y : out std_logic_vector(31 downto 0)
+	-- 	);
+	-- end component;
 
 	signal SrcA, SrcB, ALUResult : std_logic_vector(31 downto 0);
 	signal ALUControl            : std_logic_vector(2 downto 0);

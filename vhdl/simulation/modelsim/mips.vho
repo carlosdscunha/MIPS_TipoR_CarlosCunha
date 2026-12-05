@@ -16,7 +16,7 @@
 -- PROGRAM "Quartus II 32-bit"
 -- VERSION "Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
 
--- DATE "12/04/2026 20:14:02"
+-- DATE "12/05/2026 11:22:08"
 
 -- 
 -- Device: Altera EP4CGX30CF23C6 Package FBGA484
@@ -1120,7 +1120,7 @@ GENERIC MAP (
 	open_drain_output => "false")
 -- pragma translate_on
 PORT MAP (
-	i => GND,
+	i => VCC,
 	devoe => ww_devoe,
 	o => \zero~output_o\);
 

@@ -333,3 +333,46 @@ auto/*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
+
+
+# Pastas temporárias do Quartus
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+hc_output/
+simulation/qsim/
+
+# Arquivos gerados pelo Quartus
+*.rpt
+*.chg
+*.log
+*.htm
+*.eqn
+*.pin
+*.sof
+*.pof
+*.jam
+*.jbc
+*.ekp
+*.jdi
+*.sld
+*.summary
+*.done
+*.qws
+*.bak
+*.smsg
+
+# Arquivos temporários do ModelSim
+work/
+transcript
+*.wlf
+*.vstf
+
+# Arquivos temporários do LaTeX
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz

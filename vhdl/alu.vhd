@@ -23,7 +23,22 @@ begin
 			when others => ALUResult <= (others => '0');
 		end case;
 	end process;
-	zero     <= '1' when ALUResult = X"00000000" else '0';
-		
-	overflow <= '1' when ALUResult = X"00000000" else '0';
+
+	process (ALUControl, ALUResult, SrcA, SrcB)
+	begin
+		if ALUControl = "010" then
+			if (SrcA(31) = '0' or SrcB(31) = '0') then
+				overflow <= '1' when (ALUResult(31) /= '0') else '0';
+			elsif (SrcA(31) /= '0' or SrcB(31) /= '0') then
+				overflow <= '1' when (ALUResult(31) = '0') else '0';
+			end if;
+		elsif ALUControl = "110" then
+		else overflow <= '0';
+		end if;
+
+	end process;
+	-- overflow  <= '1' when ((ALUControl = "010") and ((SrcA(31) = '0') = (SrcB(31) = '0')) and (ALUResult(31) /= '0') and ((SrcA(31) /= '0') = (SrcB(31) /= '0')) and (ALUResult(31) = '0')) else
+	-- 				'0';
+
+	zero <= '1' when ALUResult = X"00000000" else '0';
 end;
