@@ -31,6 +31,13 @@ architecture struct of mips is
 		);
 	end component;
 
+	component imem is
+		port (
+			addr : in std_logic_vector(7 downto 0);
+			RD   : out std_logic_vector(31 downto 0)
+		);
+	end component;
+
 	-- component adder is
 	-- 	port (
 	-- 		a, b : in std_logic_vector(31 downto 0);
@@ -42,13 +49,6 @@ architecture struct of mips is
 	-- 	port (
 	-- 		a : in std_logic_vector(15 downto 0);
 	-- 		y : out std_logic_vector(31 downto 0)
-	-- 	);
-	-- end component;
-
-	-- component imem is
-	-- 	port (
-	-- 		addr : in std_logic_vector(7 downto 0);
-	-- 		RD   : out std_logic_vector(31 downto 0)
 	-- 	);
 	-- end component;
 
@@ -111,6 +111,12 @@ begin
 		rst => rst,
 		d   => PCNext,
 		q   => PC
+	);
+
+	imem1 : imem
+	port map(
+		addr => PC(9 downto 2),
+		RD   => Instr
 	);
 
 	-- mainalu : alu
