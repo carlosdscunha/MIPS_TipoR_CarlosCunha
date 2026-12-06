@@ -30,4 +30,4 @@ architecture struct of controller is
 begin
     md : maindec port map(MemtoReg, MemWrite, Branch, ALUSrc, RegDst, RegWrite);
     ad : aludec port map(Funct, ALUControl);
-end architecture;
+end struct;

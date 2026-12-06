@@ -6,12 +6,30 @@ entity mips is
 		clk, rst          : in std_logic;
 		Result, WriteData : out std_logic_vector(31 downto 0);
 		zero, overflow    : out std_logic;
-		PC, PCBranch      : out std_logic_vector(31 downto 0)
+		PC, PCBranch      : buffer std_logic_vector(31 downto 0)
 	);
 
 end mips;
 
-architecture Behavioral of mips is
+architecture struct of mips is
+
+	component mux2 is
+		generic (width : integer := 8);
+		port (
+			d0, d1 : in std_logic_vector(width - 1 downto 0);
+			s      : in std_logic;
+			y      : out std_logic_vector(width - 1 downto 0)
+		);
+	end component;
+
+	-- component flopr is
+	-- 	generic (width : integer);
+	-- 	port (
+	-- 		clk, rst : in std_logic;
+	-- 		d        : in std_logic_vector(width - 1 downto 0);
+	-- 		q        : out std_logic_vector(width - 1 downto 0)
+	-- 	);
+	-- end component;
 
 	-- component adder is
 	-- 	port (
@@ -24,24 +42,6 @@ architecture Behavioral of mips is
 	-- 	port (
 	-- 		a : in std_logic_vector(15 downto 0);
 	-- 		y : out std_logic_vector(31 downto 0)
-	-- 	);
-	-- end component;
-
-	-- component mux2 is
-	-- 	generic (width : integer := 8);
-	-- 	port (
-	-- 		d0, d1 : in std_logic_vector(width - 1 downto 0);
-	-- 		s      : in std_logic;
-	-- 		y      : out std_logic_vector(width - 1 downto 0)
-	-- 	);
-	-- end component;
-
-	-- component flopr is
-	-- 	generic (width : integer);
-	-- 	port (
-	-- 		clk, rst : in std_logic;
-	-- 		d        : in std_logic_vector(width - 1 downto 0);
-	-- 		q        : out std_logic_vector(width - 1 downto 0)
 	-- 	);
 	-- end component;
 
@@ -72,14 +72,14 @@ architecture Behavioral of mips is
 	-- 	);
 	-- end component;
 
-	component alu is
-		port (
-			SrcA, SrcB     : in std_logic_vector(31 downto 0);
-			ALUControl     : in std_logic_vector(2 downto 0);
-			ALUResult      : buffer std_logic_vector(31 downto 0);
-			zero, overflow : out std_logic
-		);
-	end component;
+	-- component alu is
+	-- 	port (
+	-- 		SrcA, SrcB     : in std_logic_vector(31 downto 0);
+	-- 		ALUControl     : in std_logic_vector(2 downto 0);
+	-- 		ALUResult      : buffer std_logic_vector(31 downto 0);
+	-- 		zero, overflow : out std_logic
+	-- 	);
+	-- end component;
 
 	-- component sl2 is
 	-- 	port (
@@ -88,18 +88,39 @@ architecture Behavioral of mips is
 	-- 	);
 	-- end component;
 
-	signal SrcA, SrcB, ALUResult : std_logic_vector(31 downto 0);
-	signal ALUControl            : std_logic_vector(2 downto 0);
+	signal PCPlus4, PCNext, Instr, SrcA, SrcB, ALUResult : std_logic_vector(31 downto 0);
+	-- signal WriteReg                     : std_logic_vector(4 downto 0);
+	-- signal ALUControl                   : std_logic_vector(2 downto 0);
+	signal PCSrc, RegDst : std_logic;
 begin
-
-	mainalu : alu
+	pcmux : mux2
+	generic map(width => 32)
 	port map(
-		SrcA       => SrcA,
-		SrcB       => SrcB,
-		ALUControl => ALUControl,
-		ALUResult  => ALUResult,
-		zero       => zero,
-		overflow   => overflow
+		d0 => PCPlus4,
+		d1 => PCBranch,
+		s  => PCSrc,
+		y  => PCNext
 	);
 
-end architecture;
+	-- mainalu : alu
+	-- port map(
+	-- 	SrcA       => SrcA,
+	-- 	SrcB       => SrcB,
+	-- 	ALUControl => ALUControl,
+	-- 	ALUResult  => ALUResult,
+	-- 	zero       => Zero,
+	-- 	overflow   => Overflow
+	-- );
+
+	-- wrmux : mux2
+	-- generic map(
+	-- 	width => 5
+	-- )
+	-- port map(
+	-- 	d0 => Instr(20 downto 16),
+	-- 	d1 => Instr(15 downto 11),
+	-- 	s  => RegDst,
+	-- 	y  => WriteReg
+	-- );
+
+end struct;
