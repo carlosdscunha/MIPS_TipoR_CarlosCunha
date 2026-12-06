@@ -5,7 +5,7 @@ entity mips is
 	port (
 		clk, rst          : in std_logic;
 		Result, WriteData : buffer std_logic_vector(31 downto 0);
-		zero, overflow    : out std_logic;
+		Zero, overflow    : buffer std_logic;
 		PC, PCBranch      : buffer std_logic_vector(31 downto 0)
 	);
 
@@ -72,29 +72,29 @@ architecture struct of mips is
 		);
 	end component;
 
-	-- component alu is
-	-- 	port (
-	-- 		SrcA, SrcB     : in std_logic_vector(31 downto 0);
-	-- 		ALUControl     : in std_logic_vector(2 downto 0);
-	-- 		ALUResult      : buffer std_logic_vector(31 downto 0);
-	-- 		zero, overflow : out std_logic
-	-- 	);
-	-- end component;
+	component alu is
+		port (
+			SrcA, SrcB     : in std_logic_vector(31 downto 0);
+			ALUControl     : in std_logic_vector(2 downto 0);
+			ALUResult      : buffer std_logic_vector(31 downto 0);
+			Zero, overflow : out std_logic
+		);
+	end component;
 
-	-- component sl2 is
-	-- 	port (
-	-- 		a : in std_logic_vector(31 downto 0);
-	-- 		y : out std_logic_vector(31 downto 0)
-	-- 	);
-	-- end component;
+	component sl2 is
+		port (
+			a : in std_logic_vector(31 downto 0);
+			y : out std_logic_vector(31 downto 0)
+		);
+	end component;
 
-	signal PCPlus4, PCNext, Instr, RD1, RD2 : std_logic_vector(31 downto 0);
-	signal SrcA, SrcB, ALUResult, SignImm   : std_logic_vector(31 downto 0);
-	signal WriteReg                         : std_logic_vector(4 downto 0);
-	signal ALUControl                       : std_logic_vector(2 downto 0);
-	signal PCSrc, MemtoReg, MemWrite        : std_logic;
-	signal ALUSrc, RegWrite, RegDst         : std_logic;
-	signal Branch                           : std_logic := '0';
+	signal PCPlus4, PCNext, Instr, RD1, RD2       : std_logic_vector(31 downto 0);
+	signal SrcA, SrcB, ALUResult, SignImm, YImmsh : std_logic_vector(31 downto 0);
+	signal WriteReg                               : std_logic_vector(4 downto 0);
+	signal ALUControl                             : std_logic_vector(2 downto 0);
+	signal PCSrc, MemtoReg, MemWrite              : std_logic;
+	signal ALUSrc, RegWrite, RegDst               : std_logic;
+	signal Branch                                 : std_logic := '0';
 begin
 	pcmux : mux2
 	generic map(width => 32)
@@ -182,25 +182,30 @@ begin
 		y  => SrcB
 	);
 
-	-- mainalu : alu
-	-- port map(
-	-- 	SrcA       => SrcA,
-	-- 	SrcB       => SrcB,
-	-- 	ALUControl => ALUControl,
-	-- 	ALUResult  => ALUResult,
-	-- 	zero       => Zero,
-	-- 	overflow   => Overflow
-	-- );
+	mainalu : alu
+	port map(
+		SrcA       => SrcA,
+		SrcB       => SrcB,
+		ALUControl => ALUControl,
+		ALUResult  => ALUResult,
+		Zero       => Zero,
+		overflow   => overflow
+	);
 
-	-- wrmux : mux2
-	-- generic map(
-	-- 	width => 5
-	-- )
-	-- port map(
-	-- 	d0 => Instr(20 downto 16),
-	-- 	d1 => Instr(15 downto 11),
-	-- 	s  => RegDst,
-	-- 	y  => WriteReg
-	-- );
+	immsh : sl2
+	port map(
+		a => SignImm,
+		y => YImmsh
+	);
+
+	pcdd2 : adder
+	port map(
+		a => YImmsh,
+		b => PCPlus4,
+		y => PCBranch
+	);
+
+	PCSrc  <= Branch and Zero;
+	Result <= ALUResult;
 
 end struct;

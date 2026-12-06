@@ -7,7 +7,7 @@ entity alu is
 		SrcA, SrcB     : in std_logic_vector(31 downto 0);
 		ALUControl     : in std_logic_vector(2 downto 0);
 		ALUResult      : buffer std_logic_vector(31 downto 0);
-		zero, overflow : out std_logic
+		Zero, overflow : out std_logic
 	);
 end;
 
@@ -50,5 +50,5 @@ begin
 		or
 		((ALUControl = "110") and (((SrcA(31) = '0' and SrcB(31) /= '0') and (ALUResult(31) /= '0')) or ((SrcA(31) /= '0' and SrcB(31) = '0') and (ALUResult(31) = '0'))))
 		else '0';
-	zero <= '1' when ALUResult = X"00000000" else '0';
+	Zero <= '1' when ALUResult = X"00000000" else '0';
 end;
