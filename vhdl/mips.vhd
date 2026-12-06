@@ -38,12 +38,12 @@ architecture struct of mips is
 		);
 	end component;
 
-	-- component adder is
-	-- 	port (
-	-- 		a, b : in std_logic_vector(31 downto 0);
-	-- 		y    : out std_logic_vector(31 downto 0)
-	-- 	);
-	-- end component;
+	component adder is
+		port (
+			a, b : in std_logic_vector(31 downto 0);
+			y    : out std_logic_vector(31 downto 0)
+		);
+	end component;
 
 	-- component signext is
 	-- 	port (
@@ -117,6 +117,13 @@ begin
 	port map(
 		addr => PC(9 downto 2),
 		RD   => Instr
+	);
+
+	pcadd1 : adder
+	port map(
+		a => PC,
+		b => X"00000004",
+		y => PCPlus4
 	);
 
 	-- mainalu : alu
