@@ -65,12 +65,12 @@ architecture struct of mips is
 		);
 	end component;
 
-	-- component signext is
-	-- 	port (
-	-- 		a : in std_logic_vector(15 downto 0);
-	-- 		y : out std_logic_vector(31 downto 0)
-	-- 	);
-	-- end component;
+	component signext is
+		port (
+			a : in std_logic_vector(15 downto 0);
+			y : out std_logic_vector(31 downto 0)
+		);
+	end component;
 
 	-- component alu is
 	-- 	port (
@@ -89,7 +89,7 @@ architecture struct of mips is
 	-- end component;
 
 	signal PCPlus4, PCNext, Instr, RD1, RD2 : std_logic_vector(31 downto 0);
-	signal SrcA, SrcB, ALUResult            : std_logic_vector(31 downto 0);
+	signal SrcA, SrcB, ALUResult, SignImm   : std_logic_vector(31 downto 0);
 	signal WriteReg                         : std_logic_vector(4 downto 0);
 	signal ALUControl                       : std_logic_vector(2 downto 0);
 	signal PCSrc, MemtoReg, MemWrite        : std_logic;
@@ -152,6 +152,23 @@ begin
 		WD3 => Result,
 		RD1 => RD1,
 		RD2 => RD2
+	);
+
+	wrmux : mux2
+	generic map(
+		width => 5
+	)
+	port map(
+		d0 => Instr(20 downto 16),
+		d1 => Instr(15 downto 11),
+		s  => RegDst,
+		y  => WriteReg
+	);
+
+	se : signext
+	port map(
+		a => Instr(15 downto 0),
+		y => SignImm
 	);
 
 	-- mainalu : alu
