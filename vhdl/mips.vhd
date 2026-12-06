@@ -171,6 +171,17 @@ begin
 		y => SignImm
 	);
 
+	srcbmux : mux2
+	generic map(
+		width => 32
+	)
+	port map(
+		d0 => WriteData,
+		d1 => SignImm,
+		s  => ALUSrc,
+		y  => SrcB
+	);
+
 	-- mainalu : alu
 	-- port map(
 	-- 	SrcA       => SrcA,
