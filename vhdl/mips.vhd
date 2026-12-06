@@ -22,14 +22,14 @@ architecture struct of mips is
 		);
 	end component;
 
-	-- component flopr is
-	-- 	generic (width : integer);
-	-- 	port (
-	-- 		clk, rst : in std_logic;
-	-- 		d        : in std_logic_vector(width - 1 downto 0);
-	-- 		q        : out std_logic_vector(width - 1 downto 0)
-	-- 	);
-	-- end component;
+	component flopr is
+		generic (width : integer);
+		port (
+			clk, rst : in std_logic;
+			d        : in std_logic_vector(width - 1 downto 0);
+			q        : out std_logic_vector(width - 1 downto 0)
+		);
+	end component;
 
 	-- component adder is
 	-- 	port (
@@ -100,6 +100,17 @@ begin
 		d1 => PCBranch,
 		s  => PCSrc,
 		y  => PCNext
+	);
+
+	pcreg : flopr
+	generic map(
+		width => 32
+	)
+	port map(
+		clk => clk,
+		rst => rst,
+		d   => PCNext,
+		q   => PC
 	);
 
 	-- mainalu : alu
