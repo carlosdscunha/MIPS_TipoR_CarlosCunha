@@ -45,6 +45,16 @@ architecture struct of mips is
 		);
 	end component;
 
+	component controller is
+		port (
+			Op, Funct          : in std_logic_vector(5 downto 0);
+			MemtoReg, MemWrite : out std_logic;
+			Branch, ALUSrc     : out std_logic;
+			RegDst, RegWrite   : out std_logic;
+			ALUControl         : out std_logic_vector(2 downto 0)
+		);
+	end component;
+
 	-- component signext is
 	-- 	port (
 	-- 		a : in std_logic_vector(15 downto 0);
@@ -59,16 +69,6 @@ architecture struct of mips is
 	-- 		rA1, rA2, wa3 : in std_logic_vector(4 downto 0);
 	-- 		WD3           : in std_logic_vector(31 downto 0);
 	-- 		RD1, RD2      : out std_logic_vector(31 downto 0)
-	-- 	);
-	-- end component;
-
-	-- component controller is
-	-- 	port (
-	-- 		Op, Funct          : in std_logic_vector(5 downto 0);
-	-- 		MemtoReg, MemWrite : out std_logic;
-	-- 		Branch, ALUSrc     : out std_logic;
-	-- 		RegDst, RegWrite   : out std_logic;
-	-- 		ALUControl         : out std_logic_vector(2 downto 0)
 	-- 	);
 	-- end component;
 
@@ -88,10 +88,13 @@ architecture struct of mips is
 	-- 	);
 	-- end component;
 
-	signal PCPlus4, PCNext, Instr, SrcA, SrcB, ALUResult : std_logic_vector(31 downto 0);
+	signal PCPlus4, PCNext, Instr : std_logic_vector(31 downto 0);
+	signal SrcA, SrcB, ALUResult  : std_logic_vector(31 downto 0);
 	-- signal WriteReg                     : std_logic_vector(4 downto 0);
-	-- signal ALUControl                   : std_logic_vector(2 downto 0);
-	signal PCSrc, RegDst : std_logic;
+	signal ALUControl                : std_logic_vector(2 downto 0);
+	signal PCSrc, MemtoReg, MemWrite : std_logic;
+	signal ALUSrc, RegWrite, RegDst  : std_logic;
+	signal Branch                    : std_logic := '0';
 begin
 	pcmux : mux2
 	generic map(width => 32)
@@ -124,6 +127,19 @@ begin
 		a => PC,
 		b => X"00000004",
 		y => PCPlus4
+	);
+
+	cont : controller
+	port map(
+		Op         => Instr(31 downto 26),
+		Funct      => Instr(5 downto 0),
+		MemtoReg   => MemtoReg,
+		MemWrite   => MemWrite,
+		Branch     => Branch,
+		ALUSrc     => ALUSrc,
+		RegDst     => RegDst,
+		RegWrite   => RegWrite,
+		ALUControl => ALUControl
 	);
 
 	-- mainalu : alu

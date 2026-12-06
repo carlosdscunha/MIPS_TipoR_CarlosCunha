@@ -28,6 +28,18 @@ architecture struct of controller is
     end component;
 
 begin
-    md : maindec port map(MemtoReg, MemWrite, Branch, ALUSrc, RegDst, RegWrite);
-    ad : aludec port map(Funct, ALUControl);
+    md : maindec
+    port map(
+        MemtoReg => MemtoReg,
+        MemWrite => MemWrite,
+        Branch   => Branch,
+        ALUSrc   => ALUSrc,
+        RegDst   => RegDst,
+        RegWrite => RegWrite
+    );
+    ad : aludec
+    port map(
+        Funct      => Funct,
+        ALUControl => ALUControl
+    );
 end struct;
