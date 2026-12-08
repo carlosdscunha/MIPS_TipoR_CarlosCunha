@@ -18,11 +18,13 @@ vcom -93 -work work {/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/maindec.v
 vcom -93 -work work {/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/aludec.vhd}
 vcom -93 -work work {/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/regfile.vhd}
 
-vcom -93 -work work {/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips_tb.vhd}
+vcom -93 -work work {/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/tb_mips.vhd}
 
-vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneii -L rtl_work -L work -voptargs="+acc"  mips_tb
+vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneii -L rtl_work -L work -voptargs="+acc"  tb_mips
 
-add wave *
+do wave.do
+view waves
 view structure
 view signals
-run 200 ns
+run 250 ns
+wave zoom full
