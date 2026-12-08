@@ -3,10 +3,11 @@ use ieee.std_logic_1164.all;
 
 entity mips is
 	port (
-		clk, rst          : in std_logic;
-		Result, WriteData : buffer std_logic_vector(31 downto 0);
-		Zero, overflow    : buffer std_logic;
-		PC, PCBranch      : buffer std_logic_vector(31 downto 0)
+		clk, rst       : in std_logic;
+		Result         : out std_logic_vector(31 downto 0);
+		WriteData      : out std_logic_vector(31 downto 0);
+		zero, overflow : out std_logic;
+		PC, PCBranch   : out std_logic_vector(31 downto 0)
 	);
 
 end mips;
@@ -77,7 +78,7 @@ architecture struct of mips is
 			SrcA, SrcB     : in std_logic_vector(31 downto 0);
 			ALUControl     : in std_logic_vector(2 downto 0);
 			ALUResult      : buffer std_logic_vector(31 downto 0);
-			Zero, overflow : out std_logic
+			zero, overflow : out std_logic
 		);
 	end component;
 
@@ -87,20 +88,26 @@ architecture struct of mips is
 			y : out std_logic_vector(31 downto 0)
 		);
 	end component;
+	-- Result         : out std_logic_vector(31 downto 0);
+	-- WriteData      : out std_logic_vector(31 downto 0);
+	-- Zero, overflow : out std_logic;
+	-- PC, PCBranch   : out std_logic_vector(31 downto 0)
 
-	signal PCPlus4, PCNext, Instr, RD1, RD2       : std_logic_vector(31 downto 0);
-	signal SrcA, SrcB, ALUResult, SignImm, YImmsh : std_logic_vector(31 downto 0);
-	signal WriteReg                               : std_logic_vector(4 downto 0);
-	signal ALUControl                             : std_logic_vector(2 downto 0);
-	signal PCSrc, MemtoReg, MemWrite              : std_logic;
-	signal ALUSrc, RegWrite, RegDst               : std_logic;
-	signal Branch                                 : std_logic := '0';
+	signal SPCBranch, SPC, SWriteData          : std_logic_vector(31 downto 0) := (others => '0'); -- Para Buffer sem saída
+	signal SOverflow, SZero                    : std_logic                     := '0';
+	signal PCPlus4, PCNext, Instr, RD2, SrcA   : std_logic_vector(31 downto 0) := (others => '0');
+	signal SrcB, ALUResult, SignImm, SignImmSh : std_logic_vector(31 downto 0) := (others => '0');
+	signal WriteReg                            : std_logic_vector(4 downto 0)  := (others => '0');
+	signal ALUControl                          : std_logic_vector(2 downto 0)  := (others => '0');
+	signal PCSrc                               : std_logic                     := '0';
+	signal ALUSrc, RegWrite, RegDst            : std_logic                     := '0';
+	signal Branch, MemtoReg, MemWrite          : std_logic                     := '0'; -- Fazer nada
 begin
 	pcmux : mux2
 	generic map(width => 32)
 	port map(
 		d0 => PCPlus4,
-		d1 => PCBranch,
+		d1 => SPCBranch,
 		s  => PCSrc,
 		y  => PCNext
 	);
@@ -113,18 +120,18 @@ begin
 		clk => clk,
 		rst => rst,
 		d   => PCNext,
-		q   => PC
+		q   => SPC
 	);
 
 	imem1 : imem
 	port map(
-		addr => PC(9 downto 2),
+		addr => SPC(9 downto 2),
 		RD   => Instr
 	);
 
 	pcadd1 : adder
 	port map(
-		a => PC,
+		a => SPC,
 		b => X"00000004",
 		y => PCPlus4
 	);
@@ -142,6 +149,7 @@ begin
 		ALUControl => ALUControl
 	);
 
+	-- RegWrite <= (RegWrite and not SOverflow); -- TODO: Para bloquar escrita pelo overflow
 	rf : regfile
 	port map(
 		clk => clk,
@@ -149,8 +157,8 @@ begin
 		rA1 => Instr(25 downto 21),
 		rA2 => Instr(20 downto 16),
 		wa3 => WriteReg,
-		WD3 => Result,
-		RD1 => RD1,
+		WD3 => ALUResult,
+		RD1 => SrcA,
 		RD2 => RD2
 	);
 
@@ -171,12 +179,14 @@ begin
 		y => SignImm
 	);
 
+	SWriteData <= RD2;
+
 	srcbmux : mux2
 	generic map(
 		width => 32
 	)
 	port map(
-		d0 => WriteData,
+		d0 => SWriteData,
 		d1 => SignImm,
 		s  => ALUSrc,
 		y  => SrcB
@@ -188,24 +198,29 @@ begin
 		SrcB       => SrcB,
 		ALUControl => ALUControl,
 		ALUResult  => ALUResult,
-		Zero       => Zero,
-		overflow   => overflow
+		zero       => SZero,
+		overflow   => SOverflow
 	);
 
 	immsh : sl2
 	port map(
 		a => SignImm,
-		y => YImmsh
+		y => SignImmSh
 	);
 
 	pcdd2 : adder
 	port map(
-		a => YImmsh,
+		a => SignImmSh,
 		b => PCPlus4,
-		y => PCBranch
+		y => SPCBranch
 	);
 
-	PCSrc  <= Branch and Zero;
-	Result <= ALUResult;
+	PCSrc     <= Branch and SZero;
+	Result    <= ALUResult;
+	PCBranch  <= SPCBranch;
+	PC        <= SPC;
+	WriteData <= SWriteData;
+	overflow  <= SOverflow;
+	zero      <= SZero;
 
 end struct;

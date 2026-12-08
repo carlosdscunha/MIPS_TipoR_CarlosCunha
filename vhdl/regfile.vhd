@@ -29,15 +29,13 @@ begin
 	process (rA1, rA2)
 	begin
 		if (to_integer(unsigned(rA1)) = 0) then
-			RD1 <= X"00000000";-- register 0 holds 0
-		else
-			RD1 <= mem(to_integer(unsigned(rA1)));
+			RD1      <= X"00000000";-- register 0 holds 0
+		else RD1 <= mem(to_integer(unsigned(rA1)));
 		end if;
 
 		if (to_integer(unsigned(rA2)) = 0) then
-			RD2 <= X"00000000";
-		else
-			RD2 <= mem(to_integer(unsigned(rA2)));
+			RD2      <= X"00000000";
+		else RD2 <= mem(to_integer(unsigned(rA2)));
 		end if;
 	end process;
 end;

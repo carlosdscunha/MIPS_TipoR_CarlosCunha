@@ -1,0 +1,474 @@
+m255
+K3
+13
+cModel Technology
+Z0 d/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/simulation/modelsim
+Eadder
+Z1 w1796405434
+Z2 DPx4 ieee 15 std_logic_arith 0 22 4`Y?g_lkdn;7UL9IiJck01
+Z3 DPx4 ieee 18 std_logic_unsigned 0 22 RYmj;=TK`k=k>D@Cz`zoB3
+Z4 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z5 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z6 d/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/simulation/modelsim
+Z7 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/adder.vhd
+Z8 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/adder.vhd
+l0
+L6
+VhC5XUReiU?8dzbNF:iP@g0
+Z9 OV;C;10.1d;51
+31
+Z10 !s108 1796688644.651954
+Z11 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/adder.vhd|
+Z12 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/adder.vhd|
+Z13 o-93 -work work -O0
+Z14 tExplicit 1
+!s100 J@k1VjI0dG?]GK4>80P491
+!i10b 1
+Abehave
+R2
+R3
+R4
+R5
+DEx4 work 5 adder 0 22 hC5XUReiU?8dzbNF:iP@g0
+l14
+L13
+VToC:8JVF8mL2=U@<Xk2dP0
+R9
+31
+R10
+R11
+R12
+R13
+R14
+!s100 V6W5=hSBOz7^3bAFDSd^D2
+!i10b 1
+Ealu
+Z15 w1796660627
+R2
+Z16 DPx4 ieee 16 std_logic_signed 0 22 E>OLoMaBGQ?hbGgOoNXM^1
+R4
+R5
+R6
+Z17 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/alu.vhd
+Z18 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/alu.vhd
+l0
+L5
+VV6GJNcK6`<1mJDGn1O@ch0
+R9
+31
+Z19 !s108 1796688644.756300
+Z20 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/alu.vhd|
+Z21 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/alu.vhd|
+R13
+R14
+!s100 `SoU6d_CBc=TS;9;E9GVF2
+!i10b 1
+Abehave
+R2
+R16
+R4
+R5
+DEx4 work 3 alu 0 22 V6GJNcK6`<1mJDGn1O@ch0
+l15
+L14
+VbeN0::AH32BAVK;LMkfmO2
+R9
+31
+R19
+R20
+R21
+R13
+R14
+!s100 Wo;S]GSB;h5Tken1z5WeV1
+!i10b 1
+Ealudec
+Z22 w1796405478
+R4
+R5
+R6
+Z23 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/aludec.vhd
+Z24 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/aludec.vhd
+l0
+L4
+V9;d>G^hD]nkAgQcLdGI]21
+R9
+31
+Z25 !s108 1796688644.813482
+Z26 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/aludec.vhd|
+Z27 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/aludec.vhd|
+R13
+R14
+!s100 _RWU<A<:1?UL8?UgZJF0h0
+!i10b 1
+Abehave
+R4
+R5
+DEx4 work 6 aludec 0 22 9;d>G^hD]nkAgQcLdGI]21
+l12
+L11
+VC84lencXEn:>5IhoF8e7M2
+R9
+31
+R25
+R26
+R27
+R13
+R14
+!s100 z4LK741Od5CgbnfQJOcPi2
+!i10b 1
+Econtroller
+Z28 w1796518817
+R4
+R5
+R6
+Z29 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/controller.vhd
+Z30 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/controller.vhd
+l0
+L4
+VB:JVRma9X0oL`4f8X3P@]2
+R9
+31
+Z31 !s108 1796688644.478780
+Z32 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/controller.vhd|
+Z33 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/controller.vhd|
+R13
+R14
+!s100 ^65FL2f1hhbfA<<^dTkZ40
+!i10b 1
+Astruct
+R4
+R5
+DEx4 work 10 controller 0 22 B:JVRma9X0oL`4f8X3P@]2
+l30
+L14
+VSPhVeOeQ28?9hfW_HiLe?2
+R9
+31
+R31
+R32
+R33
+R13
+R14
+!s100 1cI2EfUQW5<gPeRGccfgG1
+!i10b 1
+Eflopr
+Z34 w1796405544
+R2
+R4
+R5
+R6
+Z35 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/flopr.vhd
+Z36 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/flopr.vhd
+l0
+L5
+V9Y0_EaN6a4Yl2Dn2gGPo73
+R9
+31
+Z37 !s108 1796688644.563418
+Z38 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/flopr.vhd|
+Z39 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/flopr.vhd|
+R13
+R14
+!s100 ;cR9hGeX<bGOoIQ`8F9dY0
+!i10b 1
+Aasynchronous
+R2
+R4
+R5
+DEx4 work 5 flopr 0 22 9Y0_EaN6a4Yl2Dn2gGPo73
+l15
+L14
+Vkz9eT=<fj[Z0Ficf3@YeS1
+R9
+31
+R37
+R38
+R39
+R13
+R14
+!s100 cK`Uf0>=?9T:5h44J>[Rl2
+!i10b 1
+Eimem
+Z40 w1796407464
+Z41 DPx4 ieee 11 numeric_std 0 22 O3PF8EB`?j9=z7KT`fn941
+R4
+R5
+R6
+Z42 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/imem.vhd
+Z43 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/imem.vhd
+l0
+L5
+VBa`?_h<Ka6ASSHI`]9U7<1
+R9
+31
+Z44 !s108 1796688644.509191
+Z45 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/imem.vhd|
+Z46 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/imem.vhd|
+R13
+R14
+!s100 OA6bFmd9M[[C3YNYKT?K]0
+!i10b 1
+Abehavioral
+R41
+R4
+R5
+DEx4 work 4 imem 0 22 Ba`?_h<Ka6ASSHI`]9U7<1
+l23
+L12
+VS0`ObZ]B6>m7P6g]b0e<32
+R9
+31
+R44
+R45
+R46
+R13
+R14
+!s100 0?Po8:;Qd?UM0b1ZXJ[H61
+!i10b 1
+Emaindec
+Z47 w1796512801
+R4
+R5
+R6
+Z48 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/maindec.vhd
+Z49 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/maindec.vhd
+l0
+L4
+ViXT=5CMLh`3M@Lcn3ig[b2
+R9
+31
+Z50 !s108 1796688644.789835
+Z51 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/maindec.vhd|
+Z52 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/maindec.vhd|
+R13
+R14
+!s100 la9YD9L^HY9fgOKBdWKa;3
+!i10b 1
+Abehave
+R4
+R5
+DEx4 work 7 maindec 0 22 iXT=5CMLh`3M@Lcn3ig[b2
+l13
+L12
+VI5Tmb]^9XL]@L50_hTOEQ0
+R9
+31
+R50
+R51
+R52
+R13
+R14
+!s100 _OJz=ORHz:lHH^Jn9@I`c3
+!i10b 1
+Emips
+Z53 w1796688490
+R4
+R5
+R6
+Z54 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips.vhd
+Z55 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips.vhd
+l0
+L4
+VeKO7e8B@YF7i8gS4<EA:k3
+R9
+31
+Z56 !s108 1796688644.532476
+Z57 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips.vhd|
+Z58 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips.vhd|
+R13
+R14
+!s100 Kl4fd8PP;^1NznSG>j9_a0
+!i10b 1
+Astruct
+R4
+R5
+DEx4 work 4 mips 0 22 eKO7e8B@YF7i8gS4<EA:k3
+l105
+L15
+Vz=e2dLFU>kfm?6:T;D>GP1
+R9
+31
+R56
+R57
+R58
+R13
+R14
+!s100 KPiY5HQbl?=P=Dc<PcWH;2
+!i10b 1
+Emips_bt
+Z59 w1796685212
+R4
+R5
+R6
+Z60 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips_tb.vhd
+Z61 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips_tb.vhd
+l0
+L30
+VDdOfE2SX[^4f>Z:gW9]A^3
+!s100 eUIkA@VRkEWYmISAlFIa@3
+R9
+31
+!i10b 1
+Z62 !s108 1796688644.856274
+Z63 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips_tb.vhd|
+Z64 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mips_tb.vhd|
+R13
+R14
+Amips_arch
+R4
+R5
+DEx4 work 7 mips_bt 0 22 DdOfE2SX[^4f>Z:gW9]A^3
+l59
+L33
+VY57I:XP]]POXc^n44IEO22
+!s100 I<hlWoCTRGaQFRga=iUzG2
+R9
+31
+!i10b 1
+R62
+R63
+R64
+R13
+R14
+Emux2
+Z65 w1796515902
+R4
+R5
+R6
+Z66 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mux2.vhd
+Z67 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mux2.vhd
+l0
+L4
+V2VDXV4_JlYGTG==W4a6BI0
+R9
+31
+Z68 !s108 1796688644.723094
+Z69 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mux2.vhd|
+Z70 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/mux2.vhd|
+R13
+R14
+!s100 BaA6lC6oMmTXh8:kcWmIS1
+!i10b 1
+Abehave
+R4
+R5
+DEx4 work 4 mux2 0 22 2VDXV4_JlYGTG==W4a6BI0
+l14
+L13
+VF5;SWo1G:5P7N?<BSN;9^0
+R9
+31
+R68
+R69
+R70
+R13
+R14
+!s100 n@6UjYREgcLjP5`FD??If3
+!i10b 1
+Eregfile
+Z71 w1796682784
+R41
+R4
+R5
+R6
+Z72 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/regfile.vhd
+Z73 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/regfile.vhd
+l0
+L6
+VlkmmTFiR>@7NWP6]::`mT1
+R9
+31
+Z74 !s108 1796688644.832529
+Z75 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/regfile.vhd|
+Z76 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/regfile.vhd|
+R13
+R14
+!s100 Kdf<D0X<]OgF:lT6iH6Dn3
+!i10b 1
+Abehave
+R41
+R4
+R5
+DEx4 work 7 regfile 0 22 lkmmTFiR>@7NWP6]::`mT1
+l19
+L16
+V9Z7_4KIAHBMB_AL86zM4V3
+R9
+31
+R74
+R75
+R76
+R13
+R14
+!s100 IY71g_o8zF80MZLX><nB90
+!i10b 1
+Esignext
+Z77 w1796405416
+R4
+R5
+R6
+Z78 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/signext.vhd
+Z79 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/signext.vhd
+l0
+L4
+V8hM=J;?JNaPo6:I[3bK``0
+R9
+31
+Z80 !s108 1796688644.629743
+Z81 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/signext.vhd|
+Z82 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/signext.vhd|
+R13
+R14
+!s100 hScX2bTM1QJK6j6Hz^1ET2
+!i10b 1
+Abehave
+R4
+R5
+DEx4 work 7 signext 0 22 8hM=J;?JNaPo6:I[3bK``0
+l12
+L11
+VYkgLHfZ6n?[gf?]dk>Ea=2
+R9
+31
+R80
+R81
+R82
+R13
+R14
+!s100 @8U;eS:mjz=lG9H][hc@Y3
+!i10b 1
+Esl2
+Z83 w1796405395
+R4
+R5
+R6
+Z84 8/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/sl2.vhd
+Z85 F/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/sl2.vhd
+l0
+L4
+V[ZXmCZ[:E8XTlW5QFizb52
+R9
+31
+Z86 !s108 1796688644.596956
+Z87 !s90 -reportprogress|300|-93|-work|work|/home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/sl2.vhd|
+Z88 !s107 /home/carlos/projects/MIPS_TipoR_CarlosCunha/vhdl/sl2.vhd|
+R13
+R14
+!s100 EbkLKNlkLLaHI:fVb=Klz0
+!i10b 1
+Abehave
+R4
+R5
+DEx4 work 3 sl2 0 22 [ZXmCZ[:E8XTlW5QFizb52
+l12
+L11
+V[@K^;R;joUF5[km7z1?YG0
+R9
+31
+R86
+R87
+R88
+R13
+R14
+!s100 WREm7Ye`LhPE`3J^1VEib3
+!i10b 1
