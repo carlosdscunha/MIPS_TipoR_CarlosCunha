@@ -18,27 +18,28 @@ architecture behavioral of imem is
     -- 	== == == == == == == == == == == == == == == == == == == == == == == == == == == ==
     -- AVALI«√ÉO DO DAT PELO MEDELSIM
     -- 	== == == == == == == == == == == == == == == == == == == == == == == == == == == ==
-    impure function init_mem(file_name : in string) return ram_type is
-        file text_file                     : text open read_mode is file_name;
-        variable text_line                 : line;
-        variable mem_content               : ram_type := (others => (others => '0'));
-        variable hex_val                   : std_logic_vector(31 downto 0);
-    begin
-        for i in 0 to 255 loop
-            if not endfile(text_file) then
-                readline(text_file, text_line);
-                hread(text_line, hex_val);
-                mem_content(i) := hex_val;
-            end if;
-        end loop;
-        return mem_content;
-    end function;
+    -- impure function init_mem(file_name : in string) return ram_type is
+    --     file text_file                     : text open read_mode is file_name;
+    --     variable text_line                 : line;
+    --     variable mem_content               : ram_type := (others => (others => '0'));
+    --     variable hex_val                   : std_logic_vector(31 downto 0);
+    -- begin
+    --     for i in 0 to 255 loop
+    --         if not endfile(text_file) then
+    --             readline(text_file, text_line);
+    --             hread(text_line, hex_val);
+    --             mem_content(i) := hex_val;
+    --         end if;
+    --     end loop;
+    --     return mem_content;
+    -- end function;
 
-    signal RAM : ram_type := init_mem("memfile.dat");
+    -- signal RAM : ram_type := init_mem("memfile.dat");
 
     -- 	== == == == == == == == == == == == == == == == == == == == == == == == == == == ==
     -- AVALI«√ÉO DO MIF PELO SINTETIZADOR DO QUARTUS
     -- 	== == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+    signal RAM                     : ram_type;
     attribute ram_init_file        : string;
     attribute ram_init_file of RAM : signal is "memfile.mif";
 

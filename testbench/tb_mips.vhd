@@ -17,7 +17,7 @@
 -- suit user's needs .Comments are provided in each section to help the user  
 -- fill out necessary details.                                                
 -- ***************************************************************************
--- Generated on "12/08/2026 12:57:03"
+-- Generated on "12/07/2026 23:11:20"
 
 -- Vhdl Test Bench template for design  :  mips
 -- 
@@ -27,20 +27,22 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity mips_vhd_tst is
-end mips_vhd_tst;
+entity tb_mips is
+end tb_mips;
 
-architecture mips_arch of mips_vhd_tst is
+architecture mips_arch of tb_mips is
 	-- constants                                                 
 	-- signals                                                   
-	signal clk       : std_logic;
-	signal overflow  : std_logic;
-	signal PC        : std_logic_vector(31 downto 0);
-	signal PCBranch  : std_logic_vector(31 downto 0);
-	signal Result    : std_logic_vector(31 downto 0);
-	signal rst       : std_logic;
-	signal WriteData : std_logic_vector(31 downto 0);
-	signal zero      : std_logic;
+	signal clk          : std_logic                     := '0';
+	signal overflow     : std_logic                     := '0';
+	signal PC           : std_logic_vector(31 downto 0) := ((others => '0'));
+	signal PCBranch     : std_logic_vector(31 downto 0) := ((others => '0'));
+	signal Result       : std_logic_vector(31 downto 0) := ((others => '0'));
+	signal rst          : std_logic                     := '0';
+	signal WriteData    : std_logic_vector(31 downto 0) := ((others => '0'));
+	signal zero         : std_logic                     := '0';
+	constant clk_period : time                          := 20 ns;
+
 	component mips
 		port (
 			clk       : in std_logic;
@@ -53,8 +55,9 @@ architecture mips_arch of mips_vhd_tst is
 			zero      : out std_logic
 		);
 	end component;
+
 begin
-	i1 : mips
+	BUT : mips
 	port map(
 		-- list connections between master ports and signals
 		clk       => clk,
@@ -66,18 +69,15 @@ begin
 		WriteData => WriteData,
 		zero      => zero
 	);
-	init : process
-		-- variable declarations                                     
+
+	clk_process : process
 	begin
-		-- code that executes only once                      
-		wait;
-	end process init;
-	always : process
-		-- optional sensitivity list                                  
-		-- (        )                                                 
-		-- variable declarations                                      
-	begin
-		-- code executes for every event on sensitivity list  
-		wait;
-	end process always;
+		clk <= '0';
+		wait for clk_period/2;
+		clk <= '1';
+		wait for clk_period/2;
+	end process;
+
+	rst <= '1', '0' after 5 ns;
+
 end mips_arch;

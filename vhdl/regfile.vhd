@@ -20,30 +20,34 @@ architecture behave of regfile is
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 	-- CARREGAR REGISTROS DO DAT PELO MODELSIM
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
-	impure function init_mem(file_name : in string) return ram_type is
-		file text_file                     : text open read_mode is file_name;
-		variable text_line                 : line;
-		variable mem_content               : ram_type := (others => (others => '0'));
-		variable hex_val                   : std_logic_vector(31 downto 0);
-	begin
-		for i in 0 to 31 loop
-			if not endfile(text_file) then
-				readline(text_file, text_line);
-				hread(text_line, hex_val);
-				mem_content(i) := hex_val;
-			end if;
-		end loop;
-		return mem_content;
-	end function;
+	-- impure function init_mem(file_name : in string) return ram_type is
+	-- 	file text_file                     : text open read_mode is file_name;
+	-- 	variable text_line                 : line;
+	-- 	variable mem_content               : ram_type := (others => (others => '0'));
+	-- 	variable hex_val                   : std_logic_vector(31 downto 0);
+	-- begin
+	-- 	for i in 0 to 31 loop
+	-- 		if not endfile(text_file) then
+	-- 			readline(text_file, text_line);
+	-- 			hread(text_line, hex_val);
+	-- 			mem_content(i) := hex_val;
+	-- 		end if;
+	-- 	end loop;
+	-- 	return mem_content;
+	-- end function;
 
-	signal mem : ram_type := init_mem("regvalor.dat");
+	-- signal mem : ram_type := init_mem("regvalor.dat");
 
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 	-- CARREGAR REGISTROS DO MIF PELO SINTETIZADOR DO QUARTUS
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+	signal mem                     : ram_type;
 	attribute ram_init_file        : string;
 	attribute ram_init_file of mem : signal is "memfile.mif";
 
+	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+	-- Cteste
+	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 	-- signal mem : ram_type := (
 	-- 	16     => X"00000001",
 	-- 	17     => X"00000001",
