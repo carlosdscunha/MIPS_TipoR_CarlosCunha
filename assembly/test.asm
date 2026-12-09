@@ -9,7 +9,7 @@ sub $t1, $s0, $s0	# $t0 = 1 - 1 => $t1 = 0
 # 3 - Teste add com overflow
 # $s1 = 2.147.483.647	=> 0x7FFFFFFF
 # $s0 = 1				=> 0x00000001
-add $t2, $s1, $s2	# $t2 = overflow
+add $t2, $s1, $s0	# $t2 = overflow
 
 # 4 - Teste add com overflow
 # $s1 = 2.147.483.647	=> 0x7FFFFFFF
