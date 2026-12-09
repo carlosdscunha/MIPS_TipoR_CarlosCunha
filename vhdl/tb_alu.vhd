@@ -64,33 +64,28 @@ begin
 		Zero       => Zero
 	);
 
-	ALUControl <= "000", -- and
-		"001" after 20 ns,   -- or
-		"010" after 40 ns,   -- add normal
-		"110" after 60 ns,   -- sub normal
-		"010" after 80 ns,   -- add com overflow
-		"110" after 100 ns,  -- sub com overflow
-		"010" after 120 ns,  -- add sem overflow
-		"110" after 140 ns,  -- sub sem overflow
-		"010" after 160 ns;  -- add zero
+	ALUControl <= "010", -- 1 - Teste add sem overflow
+		"110" after 20 ns,   -- 2 - Teste sub sem overflow
+		"010" after 40 ns,   --  3 - Teste add com overflow
+		"110" after 60 ns,   -- 4 - Teste sub com overflow
+		"010" after 80 ns,   -- 5 - Teste $zero
+		"001" after 100 ns,  -- 6 - Teste or
+		"000" after 120 ns;  -- 7 - Teste and
 
-	SrcA <= X"00000004",
-		X"00000002" after 20 ns,
-		X"00000006" after 40 ns,
-		X"00000005" after 60 ns,
-		X"7FFFFFFF" after 80 ns,
-		X"80000000" after 100 ns,
-		X"7FFFFFFF" after 120 ns,
-		X"00000000" after 140 ns,
-		X"00000005" after 160 ns;
+	SrcA <= X"00000001",
+		X"00000001" after 20 ns,
+		X"7FFFFFFF" after 40 ns,
+		X"7FFFFFFF" after 60 ns,
+		X"00000000" after 80 ns,
+		X"00000002" after 100 ns,
+		X"00000002" after 120 ns;
 
 	SrcB <= X"00000001",
-		X"00000002" after 20 ns,
-		X"00000004" after 40 ns,
-		X"0000000A" after 60 ns,
-		X"00000001" after 80 ns,
+		X"00000001" after 20 ns,
+		X"00000001" after 40 ns,
+		X"FFFFFFFF" after 60 ns,
+		X"00000002" after 80 ns,
 		X"00000001" after 100 ns,
-		X"80000000" after 120 ns,
-		X"00000001" after 140 ns,
-		X"FFFFFFFB" after 160 ns;
+		X"00000001" after 120 ns;
+
 end alu_arch;
