@@ -10,6 +10,5 @@ end;
 
 architecture behave of signext is
 begin
-	y <= X"ffff" & a when a(15) = '1' else
-		X"0000" & a;
+	y <= X"ffff" & a when a(15) = '1' else X"0000" & a;
 end;

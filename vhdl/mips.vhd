@@ -58,7 +58,7 @@ architecture struct of mips is
 
 	component regfile is
 		port (
-			clk           : in std_logic;
+			clk, rst      : in std_logic;
 			WE3           : in std_logic;
 			rA1, rA2, wa3 : in std_logic_vector(4 downto 0);
 			WD3           : in std_logic_vector(31 downto 0);
@@ -102,6 +102,7 @@ architecture struct of mips is
 	signal PCSrc                               : std_logic                     := '0';
 	signal ALUSrc, RegWrite, RegDst            : std_logic                     := '0';
 	signal Branch, MemtoReg, MemWrite          : std_logic                     := '0'; -- Fazer nada
+	signal BloqRegWrite                        : std_logic                     := '0';
 begin
 	pcmux : mux2
 	generic map(width => 32)
@@ -149,11 +150,12 @@ begin
 		ALUControl => ALUControl
 	);
 
-	-- RegWrite <= (RegWrite and not SOverflow); -- TODO: Para bloquar escrita pelo overflow
+	BloqRegWrite <= (RegWrite and not SOverflow); -- TODO: Para bloquar escrita pelo overflow
 	rf : regfile
 	port map(
 		clk => clk,
-		WE3 => RegWrite,
+		rst => rst,
+		WE3 => BloqRegWrite,
 		rA1 => Instr(25 downto 21),
 		rA2 => Instr(20 downto 16),
 		wa3 => WriteReg,

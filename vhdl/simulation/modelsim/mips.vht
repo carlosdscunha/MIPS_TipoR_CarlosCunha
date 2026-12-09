@@ -17,66 +17,67 @@
 -- suit user's needs .Comments are provided in each section to help the user  
 -- fill out necessary details.                                                
 -- ***************************************************************************
--- Generated on "12/07/2026 18:54:11"
-                                                            
+-- Generated on "12/08/2026 12:57:03"
+
 -- Vhdl Test Bench template for design  :  mips
 -- 
 -- Simulation tool : ModelSim-Altera (VHDL)
 -- 
 
-LIBRARY ieee;                                               
-USE ieee.std_logic_1164.all;                                
+library ieee;
+use ieee.std_logic_1164.all;
 
-ENTITY mips_vhd_tst IS
-END mips_vhd_tst;
-ARCHITECTURE mips_arch OF mips_vhd_tst IS
--- constants                                                 
--- signals                                                   
-SIGNAL clk : STD_LOGIC;
-SIGNAL overflow : STD_LOGIC;
-SIGNAL PC : STD_LOGIC_VECTOR(31 DOWNTO 0);
-SIGNAL PCBranch : STD_LOGIC_VECTOR(31 DOWNTO 0);
-SIGNAL Result : STD_LOGIC_VECTOR(31 DOWNTO 0);
-SIGNAL rst : STD_LOGIC;
-SIGNAL WriteData : STD_LOGIC_VECTOR(31 DOWNTO 0);
-SIGNAL zero : STD_LOGIC;
-COMPONENT mips
-	PORT (
-	clk : IN STD_LOGIC;
-	overflow : BUFFER STD_LOGIC;
-	PC : BUFFER STD_LOGIC_VECTOR(31 DOWNTO 0);
-	PCBranch : BUFFER STD_LOGIC_VECTOR(31 DOWNTO 0);
-	Result : BUFFER STD_LOGIC_VECTOR(31 DOWNTO 0);
-	rst : IN STD_LOGIC;
-	WriteData : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
-	zero : BUFFER STD_LOGIC
-	);
-END COMPONENT;
-BEGIN
+entity mips_vhd_tst is
+end mips_vhd_tst;
+
+architecture mips_arch of mips_vhd_tst is
+	-- constants                                                 
+	-- signals                                                   
+	signal clk       : std_logic;
+	signal overflow  : std_logic;
+	signal PC        : std_logic_vector(31 downto 0);
+	signal PCBranch  : std_logic_vector(31 downto 0);
+	signal Result    : std_logic_vector(31 downto 0);
+	signal rst       : std_logic;
+	signal WriteData : std_logic_vector(31 downto 0);
+	signal zero      : std_logic;
+	component mips
+		port (
+			clk       : in std_logic;
+			overflow  : out std_logic;
+			PC        : out std_logic_vector(31 downto 0);
+			PCBranch  : out std_logic_vector(31 downto 0);
+			Result    : out std_logic_vector(31 downto 0);
+			rst       : in std_logic;
+			WriteData : out std_logic_vector(31 downto 0);
+			zero      : out std_logic
+		);
+	end component;
+begin
 	i1 : mips
-	PORT MAP (
--- list connections between master ports and signals
-	clk => clk,
-	overflow => overflow,
-	PC => PC,
-	PCBranch => PCBranch,
-	Result => Result,
-	rst => rst,
-	WriteData => WriteData,
-	zero => zero
+	port map(
+		-- list connections between master ports and signals
+		clk       => clk,
+		overflow  => overflow,
+		PC        => PC,
+		PCBranch  => PCBranch,
+		Result    => Result,
+		rst       => rst,
+		WriteData => WriteData,
+		zero      => zero
 	);
-init : PROCESS                                               
--- variable declarations                                     
-BEGIN                                                        
-        -- code that executes only once                      
-WAIT;                                                       
-END PROCESS init;                                           
-always : PROCESS                                              
--- optional sensitivity list                                  
--- (        )                                                 
--- variable declarations                                      
-BEGIN                                                         
-        -- code executes for every event on sensitivity list  
-WAIT;                                                        
-END PROCESS always;                                          
-END mips_arch;
+	init : process
+		-- variable declarations                                     
+	begin
+		-- code that executes only once                      
+		wait;
+	end process init;
+	always : process
+		-- optional sensitivity list                                  
+		-- (        )                                                 
+		-- variable declarations                                      
+	begin
+		-- code executes for every event on sensitivity list  
+		wait;
+	end process always;
+end mips_arch;

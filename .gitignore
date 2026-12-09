@@ -380,3 +380,7 @@ transcript
 
 *.vho
 *.sdo
+# ModelSim: biblioteca compilada e arquivos temporários (refeitos a cada simulação)
+rtl_work/
+msim_transcript
+wlft*
