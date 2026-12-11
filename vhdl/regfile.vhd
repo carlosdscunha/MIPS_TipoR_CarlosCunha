@@ -20,30 +20,30 @@ architecture behave of regfile is
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 	-- CARREGAR REGISTROS DO DAT PELO MODELSIM
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
-	impure function init_mem(file_name : in string) return ram_type is
-		file text_file                     : text open read_mode is file_name;
-		variable text_line                 : line;
-		variable mem_content               : ram_type := (others => (others => '0'));
-		variable hex_val                   : std_logic_vector(31 downto 0);
-	begin
-		for i in 0 to 31 loop
-			if not endfile(text_file) then
-				readline(text_file, text_line);
-				hread(text_line, hex_val);
-				mem_content(i) := hex_val;
-			end if;
-		end loop;
-		return mem_content;
-	end function;
+	-- impure function init_mem(file_name : in string) return ram_type is
+	-- 	file text_file                     : text open read_mode is file_name;
+	-- 	variable text_line                 : line;
+	-- 	variable mem_content               : ram_type := (others => (others => '0'));
+	-- 	variable hex_val                   : std_logic_vector(31 downto 0);
+	-- begin
+	-- 	for i in 0 to 31 loop
+	-- 		if not endfile(text_file) then
+	-- 			readline(text_file, text_line);
+	-- 			hread(text_line, hex_val);
+	-- 			mem_content(i) := hex_val;
+	-- 		end if;
+	-- 	end loop;
+	-- 	return mem_content;
+	-- end function;
 
-	signal mem : ram_type := init_mem("regvalor.dat");
+	-- signal mem : ram_type := init_mem("regvalor.dat");
 
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 	-- CARREGAR REGISTROS DO MIF PELO SINTETIZADOR DO QUARTUS
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
-	-- signal mem                     : ram_type;
-	-- attribute ram_init_file        : string;
-	-- attribute ram_init_file of mem : signal is "memfile.mif";
+	signal mem                     : ram_type;
+	attribute ram_init_file        : string;
+	attribute ram_init_file of mem : signal is "memfile.mif";
 
 	-- == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 	-- Cteste
@@ -66,15 +66,15 @@ begin
 		end if;
 	end process;
 
-	-- process (rA1, rA2, mem) begin
-	-- 	if (to_integer(unsigned(rA1)) = 0) then
-	-- 		rd1 <= X"00000000";
-
-	-- 	else rd1 <= mem(to_integer(unsigned(rA1)));
+	-- process (rst,rA1, rA2, mem) begin
+	-- 	if (to_integer(unsigned(rA1)) = 0 and rst = '1') then
+	-- 		RD1 <= X"00000000";
+	-- 	else RD1 <= mem(to_integer(unsigned(rA1)));
 	-- 	end if;
-	-- 	if (to_integer(unsigned(rA2)) = 0) then
-	-- 		rd2      <= X"00000000";
-	-- 	else rd2 <= mem(to_integer(unsigned(rA2)));
+
+	-- 	if (to_integer(unsigned(rA2)) = 0 and rst = '1') then
+	-- 		RD2      <= X"00000000";
+	-- 	else RD2 <= mem(to_integer(unsigned(rA2)));
 	-- 	end if;
 	-- end process;
 

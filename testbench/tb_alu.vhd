@@ -33,6 +33,7 @@ end tb_alu;
 architecture alu_arch of tb_alu is
 
 	-- constants                                                 
+	constant clk_period : time := 20 ns;
 	-- signals                                                   
 	signal ALUControl : std_logic_vector(2 downto 0)  := ((others => '0'));
 	signal ALUResult  : std_logic_vector(31 downto 0) := ((others => '0'));
@@ -64,33 +65,28 @@ begin
 		Zero       => Zero
 	);
 
-	ALUControl <= "000", -- and
-		"001" after 20 ns,   -- or
-		"010" after 40 ns,   -- add normal
-		"110" after 60 ns,   -- sub normal
-		"010" after 80 ns,   -- add com overflow
-		"110" after 100 ns,  -- sub com overflow
-		"010" after 120 ns,  -- add sem overflow
-		"110" after 140 ns,  -- sub sem overflow
-		"010" after 160 ns;  -- add zero
+	ALUControl <= "010",            -- 1 - Teste add sem overflow
+		"110" after 1 * (clk_period/2), -- 2 - Teste sub sem overflow
+		"010" after 2 * (clk_period/2), --  3 - Teste add com overflow
+		"110" after 3 * (clk_period/2), -- 4 - Teste sub com overflow
+		"010" after 4 * (clk_period/2), -- 5 - Teste $zero
+		"001" after 5 * (clk_period/2), -- 6 - Teste or
+		"000" after 6 * (clk_period/2); -- 7 - Teste and
 
-	SrcA <= X"00000004",
-		X"00000002" after 20 ns,
-		X"00000006" after 40 ns,
-		X"00000005" after 60 ns,
-		X"7FFFFFFF" after 80 ns,
-		X"80000000" after 100 ns,
-		X"7FFFFFFF" after 120 ns,
-		X"00000000" after 140 ns,
-		X"00000005" after 160 ns;
+	SrcA <= X"00000001",
+		X"00000001" after 1 * (clk_period/2),
+		X"7FFFFFFF" after 2 * (clk_period/2),
+		X"7FFFFFFF" after 3 * (clk_period/2),
+		X"00000000" after 4 * (clk_period/2),
+		X"00000002" after 5 * (clk_period/2),
+		X"00000002" after 6 * (clk_period/2);
 
 	SrcB <= X"00000001",
-		X"00000002" after 20 ns,
-		X"00000004" after 40 ns,
-		X"0000000A" after 60 ns,
-		X"00000001" after 80 ns,
-		X"00000001" after 100 ns,
-		X"80000000" after 120 ns,
-		X"00000001" after 140 ns,
-		X"FFFFFFFB" after 160 ns;
+		X"00000001" after 1 * (clk_period/2),
+		X"00000001" after 2 * (clk_period/2),
+		X"FFFFFFFF" after 3 * (clk_period/2),
+		X"00000002" after 4 * (clk_period/2),
+		X"00000001" after 5 * (clk_period/2),
+		X"00000001" after 6 * (clk_period/2);
+
 end alu_arch;

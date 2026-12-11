@@ -1,4 +1,6 @@
 onerror {resume}
+view -undock wave
+catch {wm state .main_pane.wave zoomed}
 quietly WaveActivateNextPane {} 0
 add wave -noupdate -divider MIPS
 add wave -noupdate -color {Medium Spring Green} -label clk -radix binary /tb_mips/clk
@@ -23,8 +25,8 @@ add wave -noupdate -color Blue -label RD2 -radix hexadecimal /tb_mips/BUT/rf/RD2
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 1
-configure wave -namecolwidth 137
-configure wave -valuecolwidth 62
+configure wave -namecolwidth 150
+configure wave -valuecolwidth 100
 configure wave -justifyvalue left
 configure wave -signalnamewidth 0
 configure wave -snapdistance 10
@@ -37,4 +39,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ns
 update
-WaveRestoreZoom {0 ps} {262500 ps}
+WaveRestoreZoom {0 ps} {160 ns}

@@ -78,6 +78,6 @@ begin
 		wait for clk_period/2;
 	end process;
 
-	rst <= '1', '0' after 5 ns;
+	rst <= '1', '0' after (clk_period/2);
 
 end mips_arch;
