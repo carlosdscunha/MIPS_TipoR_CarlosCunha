@@ -31,6 +31,9 @@
 
 \section{Metodologia} \label{sec:metodologia}
 
+\subsection{Ferramentas Utilizadas}
+No desenvolvimento para facilmente auxiliar implementar em VHDL, \textit{assemby} de MIPS, os \textit{testbenches} e visual um circuito. A finalidade as apresentadas na Tabela \ref{tab:ferramentas}:
+
 \begin{table}[ht]
   \centering
   \caption{Ferramentas utilizadas no desenvolvimento.}
@@ -38,14 +41,18 @@
   \renewcommand{\arraystretch}{1.2}
   \begin{tabularx}{\textwidth}{l c X}
     \hline
-    \textbf{Ferramenta} & \textbf{Versão} & \textbf{Descrição}                                                                                                                                                                  \\
+    \textbf{Ferramenta}  & \textbf{Versão} & \textbf{Descrição}                                                                                                                                                                  \\
     \hline
     \hline
-    MARS                & 4.5             & Geração das instruções via \textit{File $\to$ Dump Memory} no formato \textit{Hexadecimal Text} \cite{PeteMARS:2013}                                                                \\
+    {MARS}               & 4.5             & Geração das instruções via \textit{File $\to$ Dump Memory} no formato \textit{Hexadecimal Text} \cite{PeteMARS:2014}                                                                \\
     \hline
-    DrMIPS              & 2.0.4           & ``Simula e exibe o caminho de dados do processador graficamente. Portanto, o simulador suporta apenas as instruções que o próprio caminho de dados suporta'' \cite{NovaDrMIPS:2013} \\
+    {DrMIPS}             & 2.0.4           & ``Simula e exibe o caminho de dados do processador graficamente. Portanto, o simulador suporta apenas as instruções que o próprio caminho de dados suporta'' \cite{NovaDrMIPS:2013} \\
     \hline
-                        &                 &                                                                                                                                                                                     \\
+    {ModelSim 10.1d}     & 2012.11         & Executa simulações de \textit{testbench}, exibe as formas de onda e emula um FPGA virtual \cite{ModelSim:2012}                                                                      \\
+    \hline
+    {Quartus II}         & 13.0.1          & O ambiente de desenvolvimento Quartus da Altera, funcionando do software e implemetação em VHDL para design de circuito virtual em FPGA, instalação em Linux \cite{QuartusII:2013}  \\
+    \hline
+    {Visual Studio Code} & 1.150.0         & Editor de código em VHDL configurado com tema escuro e as extensões \textit{VHDL LS} e \textit{VHDL Formatter}  \cite{MicrosoftVSCode:2026}                                         \\
     \hline
   \end{tabularx}
 
@@ -53,10 +60,39 @@
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{table}
 
+\subsection{Dispositivo FPGA}
 
+Foram selecionados do dispositivo FPGA que suporte compilação em VHDL, tamanho bytes e  contado menos 256 de pinos no {Quartus II}, conforme na Tabela 2:
 
+\begin{table}[ht]
+  \centering
+  \caption{Incluido o dispositivo FPGA selecionado.}
+  \label{tab:dispositivo}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{rcl}
+    \hline
+    \textbf{Dispositivo}       &                    & \textbf{Selecionado} \\
+    \hline
+    \hline
+    \textit{Family}            & $\Longrightarrow $ & Cyclone II           \\
+    \hline
+    \textit{Available devices} & $\Longrightarrow $ & EP2C5F256C6          \\
+    \hline
+    \textit{Package}           & $\Longrightarrow $ & FBGA                 \\
+    \hline
+    \textit{Pin count}         & $\Longrightarrow $ & 256                  \\
+    \hline
+    \textit{Speed grade}       & $\Longrightarrow $ & \textit{Any}         \\
+    \hline
+  \end{tabular}
 
-test \cite{Patterson:2017} e \cite{Harris:2013}
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+Quando um dispositivo seleção errado, pode ser erros do compilação sem suporte em VHDL.
+
+\subsection{Arquitetura Proposta}
 
 \section{Resultados} \label{sec:resultados}
 
