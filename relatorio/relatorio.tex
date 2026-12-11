@@ -6,9 +6,52 @@
 \usepackage[brazil]{babel}
 %\usepackage[latin1]{inputenc}  
 
+% Meu Packages
 \usepackage{float}
 \usepackage{tabularx}
 
+
+
+%Adicionar os pacotes abaixo no topo do seu documento
+
+\usepackage{listings}
+\usepackage{color}
+
+%Definir cores para realce de código (OPCIONAL, mas se for feito, fazer logo abaixo das tags "\usepackage") https://github.com/cezarlamann/sbc-latex-template
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+
+%Definir configurações gerais
+
+\lstset{ %
+    language=Python,                 % LINGUAGEM DO CÓDIGO. DEFINIR AQUI SE FOR UTILIZAR SOMENTE UMA LINGUAGEM.
+    backgroundcolor=\color{white},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}
+    basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+    breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
+    breaklines=true,                 % sets automatic line breaking
+    captionpos=b,                    % sets the caption-position to bottom
+    commentstyle=\color{mygreen},    % comment style
+    deletekeywords={...},            % if you want to delete keywords from the given language
+    escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
+    extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+    frame=single,	                   % adds a frame around the code
+    keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+    keywordstyle=\color{blue},       % keyword style
+    otherkeywords={*,...},           % if you want to add more keywords to the set
+    numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+    numbersep=5pt,                   % how far the line-numbers are from the code
+    numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
+    rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+    showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+    showstringspaces=false,          % underline spaces within strings only
+    showtabs=false,                  % show tabs within strings adding particular underscores
+    stepnumber=2,                    % the step between two line-numbers. If it's 1, each line will be numbered
+    stringstyle=\color{mymauve},     % string literal style
+    tabsize=2,	                   % sets default tabsize to 2 spaces
+    title=\lstname                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+% 
      
 \sloppy
 
@@ -94,6 +137,78 @@ Foram selecionados do dispositivo FPGA que suporte compilação em VHDL, tamanho
 Quando um dispositivo seleção errado, pode ser erros do compilação sem suporte em VHDL.
 
 \subsection{Arquitetura Proposta}
+Foi modificado datapath para Tipo-R, porque não utilizados Tipo-I, Tipo-J e outro (xor e sll). Então componentes foram reduzidas menos pinos,
+apresetando na Figura \ref{fig:4_estapas}:
+\begin{figure}[H]
+  \centering
+  \caption{Datapath 4 etapas.}
+  \label{fig:4_estapas}
+  \includegraphics[width=0.7\textwidth]{figuras/4_etapas.pdf}
+
+  {\footnotesize Fonte: Modificado pelo autor e datapath \cite{Harris:2013}.}
+\end{figure}
+
+E decodific
+
+\begin{table}[H]
+  \centering
+  \caption{Decodificação funct para ALUControl.}
+  \label{tab:alucontrol}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{rcl}
+    \hline
+    \textbf{Funct} & $\Longrightarrow $ & \textbf{ALUControl} \\
+    \hline
+    \hline
+    100000         & $\Longrightarrow $ & 010                 \\
+    \hline
+    100010         & $\Longrightarrow $ & 110                 \\
+    \hline
+    100100         & $\Longrightarrow $ & 000                 \\
+    \hline
+    100101         & $\Longrightarrow $ & 001                 \\
+    \hline
+    others         & $\Longrightarrow $ & ---                 \\
+    \hline
+  \end{tabular}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+
+\subsection{Alteração}
+
+Foi implementada a ALU com overflow para as operações aritméticas (add e sub). As condições de overflow para adição e subtração foram encontradas na teoria do Patterson. Para que o detector de overflow bloqueie a escrita no banco de registradores, foi adicionada uma porta lógica (AND com entrada negada): \texttt{RegWrite and not Overflow}. As condições de overflow foram verificadas em C antes de implementar em VHDL, conforme a Tabela \ref{tab:overflow}:
+
+\begin{table}[H]
+  \centering
+  \caption{Condições de overflow para adição e subtração.}
+  \label{tab:overflow}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{c|ccc}
+    \hline
+    \textbf{Operação} & \textbf{Operação A} & \textbf{Operação B} & \textbf{Resultado indicando overflow} \\
+    \hline
+    \hline
+    $A + B$           & $\geq 0$            & $\geq 0$            & $< 0$                                 \\
+    \hline
+    $A+B$             & $< 0$               & $< 0$               & $\geq 0$                              \\
+    \hline
+    $A-B$             & $\geq 0$            & $< 0$               & $< 0$                                 \\
+    \hline
+    $A-B$             & $< 0$               & $\geq 0$            & $\geq 0$                              \\
+    \hline
+  \end{tabular}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: \cite[fig. 3.2]{Patterson:2017}.}
+\end{table}
+
+Foi implementado o \texttt{regfile.vhd}, utilizado para carregar os valores iniciais dos registradores, assim como o \texttt{imem.vhd}. A entrada \texttt{rst}, ativa em nível alto (\texttt{rst = '1'}), é utilizada para zerar o PC e os registradores (\texttt{0x00000000}).
+
+
+\section{Resultados} \label{sec:resultados}
 
 \begin{figure}[H]
   \centering
@@ -104,70 +219,9 @@ Quando um dispositivo seleção errado, pode ser erros do compilação sem supor
   {\footnotesize Fonte: Modificado pelo autor e datapath \cite{Harris:2013}.}
 \end{figure}
 
-\begin{table}[H]
-  \centering
-  \caption{Decodificação funct para ALUControl.}
-  \label{tab:dis}
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{rcl}
-    \hline
-    \textbf{Funct} & $\Longrightarrow $ & \textbf{ALUControl} \\
-    \hline
-    \hline
-    100000         & $\Longrightarrow $ & 010                 \\
-    \hline
-    100010         & $\Longrightarrow $ & 110                 \\
-    \hline
-    100100         & $\Longrightarrow $ & 000                 \\
-    \hline
-    100101         & $\Longrightarrow $ & 001                 \\
-    \hline
-    others         & $\Longrightarrow $ & ---                 \\
-    \hline
-  \end{tabular}
-
-  \vspace{0.2cm}
-  {\footnotesize Fonte: Elaborado pelo autor (2026).}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Sinais de controle.}
-  \label{tab:sinais_controle}
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{rcl}
-    \hline
-    \textbf{Funct} & $\Longrightarrow $ & \textbf{ALUControl} \\
-    \hline
-    \hline
-    100000         & $\Longrightarrow $ & 010                 \\
-    \hline
-    100010         & $\Longrightarrow $ & 110                 \\
-    \hline
-    100100         & $\Longrightarrow $ & 000                 \\
-    \hline
-    100101         & $\Longrightarrow $ & 001                 \\
-    \hline
-    others         & $\Longrightarrow $ & ---                 \\
-    \hline
-  \end{tabular}
-
-  \vspace{0.2cm}
-  {\footnotesize Fonte: Elaborado pelo autor (2026).}
-\end{table}
-
-
-
-\section{Resultados} \label{sec:resultados}
-
 \section{Conclusões}  \label{sec:conclusoes}
 
-\begin{figure}[H]
-  \centering
-  % \includegraphics[width=.5\textwidth]{figuras/fig1.jpg}
-  \caption{A typical figure}
-  \label{fig:exampleFig1}
-\end{figure}
+
 
 
 \bibliographystyle{sbc}
