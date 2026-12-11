@@ -6,6 +6,7 @@
 \usepackage[brazil]{babel}
 %\usepackage[latin1]{inputenc}  
 
+\usepackage{float}
 \usepackage{tabularx}
 
      
@@ -34,7 +35,7 @@
 \subsection{Ferramentas Utilizadas}
 No desenvolvimento para facilmente auxiliar implementar em VHDL, \textit{assemby} de MIPS, os \textit{testbenches} e visual um circuito. A finalidade as apresentadas na Tabela \ref{tab:ferramentas}:
 
-\begin{table}[ht]
+\begin{table}[H]
   \centering
   \caption{Ferramentas utilizadas no desenvolvimento.}
   \label{tab:ferramentas}
@@ -64,7 +65,7 @@ No desenvolvimento para facilmente auxiliar implementar em VHDL, \textit{assemby
 
 Foram selecionados do dispositivo FPGA que suporte compilação em VHDL, tamanho bytes e  contado menos 256 de pinos no {Quartus II}, conforme na Tabela 2:
 
-\begin{table}[ht]
+\begin{table}[H]
   \centering
   \caption{Incluido o dispositivo FPGA selecionado.}
   \label{tab:dispositivo}
@@ -94,11 +95,74 @@ Quando um dispositivo seleção errado, pode ser erros do compilação sem supor
 
 \subsection{Arquitetura Proposta}
 
+\begin{figure}[H]
+  \centering
+  \caption{Datapath 4 etapas.}
+  \label{fig:4_estapas}
+  \includegraphics[width=0.7\textwidth]{figuras/4_etapas.pdf}
+
+  {\footnotesize Fonte: Modificado pelo autor e datapath \cite{Harris:2013}.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Decodificação funct para ALUControl.}
+  \label{tab:dis}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{rcl}
+    \hline
+    \textbf{Funct} & $\Longrightarrow $ & \textbf{ALUControl} \\
+    \hline
+    \hline
+    100000         & $\Longrightarrow $ & 010                 \\
+    \hline
+    100010         & $\Longrightarrow $ & 110                 \\
+    \hline
+    100100         & $\Longrightarrow $ & 000                 \\
+    \hline
+    100101         & $\Longrightarrow $ & 001                 \\
+    \hline
+    others         & $\Longrightarrow $ & ---                 \\
+    \hline
+  \end{tabular}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Sinais de controle.}
+  \label{tab:sinais_controle}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{rcl}
+    \hline
+    \textbf{Funct} & $\Longrightarrow $ & \textbf{ALUControl} \\
+    \hline
+    \hline
+    100000         & $\Longrightarrow $ & 010                 \\
+    \hline
+    100010         & $\Longrightarrow $ & 110                 \\
+    \hline
+    100100         & $\Longrightarrow $ & 000                 \\
+    \hline
+    100101         & $\Longrightarrow $ & 001                 \\
+    \hline
+    others         & $\Longrightarrow $ & ---                 \\
+    \hline
+  \end{tabular}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+
+
 \section{Resultados} \label{sec:resultados}
 
 \section{Conclusões}  \label{sec:conclusoes}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   % \includegraphics[width=.5\textwidth]{figuras/fig1.jpg}
   \caption{A typical figure}
