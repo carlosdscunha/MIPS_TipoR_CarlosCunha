@@ -6,6 +6,8 @@
 \usepackage[brazil]{babel}
 %\usepackage[latin1]{inputenc}  
 
+\usepackage{tabularx}
+
      
 \sloppy
 
@@ -28,6 +30,31 @@
 
 
 \section{Metodologia} \label{sec:metodologia}
+
+\begin{table}[ht]
+  \centering
+  \caption{Ferramentas utilizadas no desenvolvimento.}
+  \label{tab:ferramentas}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{l c X}
+    \hline
+    \textbf{Ferramenta} & \textbf{Versão} & \textbf{Descrição}                                                                                                                                                                  \\
+    \hline
+    \hline
+    MARS                & 4.5             & Geração das instruções via \textit{File $\to$ Dump Memory} no formato \textit{Hexadecimal Text} \cite{PeteMARS:2013}                                                                \\
+    \hline
+    DrMIPS              & 2.0.4           & ``Simula e exibe o caminho de dados do processador graficamente. Portanto, o simulador suporta apenas as instruções que o próprio caminho de dados suporta'' \cite{NovaDrMIPS:2013} \\
+    \hline
+                        &                 &                                                                                                                                                                                     \\
+    \hline
+  \end{tabularx}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+
+
 
 test \cite{Patterson:2017} e \cite{Harris:2013}
 
