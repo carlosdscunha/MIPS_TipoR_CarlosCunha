@@ -46,9 +46,15 @@ begin
 	-- end process;
 
 	overflow <= '1' when
-		((ALUControl = "010") and (((SrcA(31) = '0' and SrcB(31) = '0') and (ALUResult(31) /= '0')) or ((SrcA(31) /= '0' and SrcB(31) /= '0') and (ALUResult(31) = '0'))))
+		((ALUControl = "010") and
+		(((SrcA(31) = '0' and SrcB(31) = '0') and (ALUResult(31) /= '0'))
 		or
-		((ALUControl = "110") and (((SrcA(31) = '0' and SrcB(31) /= '0') and (ALUResult(31) /= '0')) or ((SrcA(31) /= '0' and SrcB(31) = '0') and (ALUResult(31) = '0'))))
+		((SrcA(31) /= '0' and SrcB(31) /= '0') and (ALUResult(31) = '0'))))
+		or
+		((ALUControl = "110") and
+		(((SrcA(31) = '0' and SrcB(31) /= '0') and (ALUResult(31) /= '0'))
+		or
+		((SrcA(31) /= '0' and SrcB(31) = '0') and (ALUResult(31) = '0'))))
 		else '0';
 	Zero <= '1' when ALUResult = X"00000000" else '0';
 end;
