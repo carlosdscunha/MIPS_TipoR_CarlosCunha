@@ -1,21 +1,24 @@
 mips
 |-- cont    : controller          -- Op = Instr(31:26), Funct = Instr(5:0)
-
 |   |-- md  : maindec             -- MemtoReg, MemWrite, Branch, ALUSrc,
 |   |                             -- RegDst, RegWrite
 |   `-- ad  : aludec              -- Funct, ALUControl(2:0)
 |-- imem1   : imem                -- addr = SPC(9:2), RD = Instr
 |-- immsh   : sl2                 -- SignImm << 2
-|-- mainalu : alu                 -- SrcA, SrcB, shamt -> ALUResult, Zero
-|-- pcadd1  : adder               -- PCPlus4 = PC + 4
-|-- pcadd2  : adder               -- PCBranch = (SignImm << 2) + PCPlus4
-|-- pcmux   : mux2 (width => 32)  -- PCSrc: PCPlus4 / PCBranch -> PC'
-|-- pcreg   : flopr(width => 32)  -- PC' -> PC
-|-- rf      : regfile             -- rA1 = rs, rA2 = rt, wa3 = WriteReg,
-|                                 -- WD3 = Result, WE3 = RegWrite
+|-- mainalu : alu                 -- SrcA, SrcB, ALUControl, shamt -> ALUResult,
+|                                 -- Zero, Overflow
+|-- pcadd1  : adder               -- PCPlus4 = SPC + 4
+|-- pcadd2  : adder               -- SPCBranch = (SignImm << 2) + PCPlus4
+|-- pcmux   : mux2 (width => 32)  -- PCSrc: PCPlus4 / SPCBranch -> PCNext
+|-- pcreg   : flopr(width => 32)  -- PCNext -> SPC
+|-- rf      : regfile             -- rst, rA1 = rs, rA2 = rt, wa3 = WriteReg,
+|                                 -- WD3 = ALUResult, WE3 = BloqRegWrite
 |-- se      : signext             -- Instr(15:0) -> SignImm
-|-- srcbmux : mux2 (width => 32)  -- ALUSrc: WriteData / SignImm -> SrcB
+|-- srcbmux : mux2 (width => 32)  -- ALUSrc: SWriteData / SignImm -> SrcB
 `-- wrmux   : mux2 (width => 5)   -- RegDst: rt / rd -> WriteReg(4:0)
-
-PCSrc  <= Branch and Zero;
-Result <= ALUResult;
+                                                
+BloqRegWrite <= (RegWrite and not SOverflow); | PC           <= SPC;
+SWriteData   <= RD2;                          | WriteData    <= SWriteData;
+PCSrc        <= Branch and Zero;              | overflow     <= SOverflow;                
+Result       <= ALUResult;                    | zero         <= SZero;
+PCBranch     <= SPCBranch;

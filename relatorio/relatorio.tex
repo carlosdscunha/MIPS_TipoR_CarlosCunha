@@ -15,21 +15,22 @@
 \usepackage{xcolor}
 \usepackage{upquote}
 
-\definecolor{mygreen}{rgb}{0,0.6,0}
-\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\definecolor{mygreen}{rgb}{0.00,0.42,0.00}
+\definecolor{mymauve}{rgb}{0.00,0.00,0.00}
+\definecolor{logico}{rgb}{0.00,0.00,0.00}
 \renewcommand{\lstlistingname}{Listagem}
 
 \lstset{
     % language=VHDL,
     basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{blue},
+    % keywordstyle=\color{logico},
     commentstyle=\color{mygreen},
-    stringstyle=\color{mymauve},
+    % stringstyle=\color{mymauve},
     % frame=tb,                     
     captionpos=b,                 
     breaklines=false,
-    keepspaces=true,
     columns=flexible,
+    keepspaces=true,
     showstringspaces=false,
     tabsize=2,
     inputencoding=utf8,
@@ -122,13 +123,13 @@ Foram selecionados do dispositivo FPGA que suporte compilação em VHDL, tamanho
 Quando um dispositivo seleção errado, pode ser erros do compilação sem suporte em VHDL.
 
 \subsection{Arquitetura Proposta}
-Foi modificado datapath para Tipo-R, porque não utilizados Tipo-I, Tipo-J e outro (xor e sll). Então componentes foram reduzidas menos pinos,
+Foi modificado datapath para Tipo-R, porque não utilizados Tipo-I, Tipo-J e outro (xor e sll). Então os componentes foram reduzidas e menos pinos,
 apresetando na Figura \ref{fig:4_estapas}:
 \begin{figure}[H]
   \centering
   \caption{Datapath 4 etapas.}
   \label{fig:4_estapas}
-  \includegraphics[width=0.7\textwidth]{figuras/4_etapas.pdf}
+  \includegraphics[width=\textwidth]{figuras/4_etapas.pdf}
 
   {\footnotesize Fonte: Modificado pelo autor e datapath \cite{Harris:2013}.}
 \end{figure}
@@ -226,10 +227,112 @@ As condições de overflow foram verificadas em C rápido antes de implementar e
 \lstinputlisting[caption={Traduzido C em VHDL.},frame=tb, label={lst:overflow_vhd}, linerange={48-58},language=VHDL]{../vhdl/alu.vhd}
 
 Foi implementado o \texttt{regfile.vhd}, utilizado para carregar os valores iniciais dos registradores, assim como o \texttt{imem.vhd}. A entrada \texttt{rst}, ativa em nível alto (\texttt{rst = '1'}), é utilizada para zerar o PC e os registradores (\texttt{0x00000000}).
+\label{subsubsec:refile}
 
 \subsubsection{Implementação em VHDL}
 
-\lstinputlisting[caption={Traduzido C em VHDL.}, label={lst:hierarquia},basicstyle=\ttfamily\scriptsize]{figuras/hirarquia_instancias.txt}
+A hierarquia de instâncias ficou diferente da hierarquia do Guia, porque as portas de saída da entidade \texttt{mips} são conectadas às instâncias dos componentes, e isso pode gerar erro de compilação. Testamos buffer na porta da entidade no Quartus não houve erro, mas a simulação no ModelSim falhou, porque não podemos utilizar buffer sem porta de saída no testbench. Então, foram utilizados novos sinais, com a letra S na frente do nome da porta da entidade \texttt{mips}. As instâncias estão na Listagem \ref{lst:hierarquia}:
+\lstinputlisting[caption={A hierarquia de instâncias.}, label={lst:hierarquia},basicstyle=\ttfamily\scriptsize]{figuras/hirarquia_instancias.txt}
+
+As portas das entidades foram declaradas estão na Tabela \ref{tab:entidades}:
+\begin{table}[H]
+  \centering
+  \caption{As entidades.}
+  \label{tab:entidades}
+  % \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{c|l}
+    \hline
+    \textbf{Nome}                     & \textbf{Porta do Entidade}                                                                               \\
+    \hline
+    \hline
+    \ttfamily\footnotesize mips       & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={6-10},language=VHDL]{../vhdl/mips.vhd}       \\
+    \hline
+    \ttfamily\footnotesize controller & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={6-10},language=VHDL]{../vhdl/controller.vhd} \\
+    \hline
+    \ttfamily\footnotesize imem       & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={9-10},language=VHDL]{../vhdl/imem.vhd}       \\
+    \hline
+    \ttfamily\footnotesize sl2        & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={6-7},language=VHDL]{../vhdl/sl2.vhd}         \\
+    \hline
+    \ttfamily\footnotesize alu        & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={7-10},language=VHDL]{../vhdl/alu.vhd}        \\
+    \hline
+    \ttfamily\footnotesize adder      & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={8-9},language=VHDL]{../vhdl/adder.vhd}       \\
+    \hline
+    \ttfamily\footnotesize mux2       & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={7-9},language=VHDL]{../vhdl/mux2.vhd}        \\
+    \hline
+    \ttfamily\footnotesize flopr      & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={8-10},language=VHDL]{../vhdl/flopr.vhd}      \\
+    \hline
+    \ttfamily\footnotesize regfile    & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={9-11},language=VHDL]{../vhdl/regfile.vhd}    \\
+    \hline
+  \end{tabular}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Foram adaptadas do código do livro \cite[Ex. 7.2-7.11]{Harris:2013}}
+\end{table}
+
+\subsubsection{Programa de Teste}
+
+Foi implementado o código em \textit{assemby} de MIPS e as instruções utilizadas (add, sub, and e or). Foi utilizado o DrMips sem necessiria de Tipo-I e J nem outros (sll e xor), apresentado na Tabela \ref{tab:assemby}:
+
+\begin{table}[H]
+  \centering
+  \caption{Codigo em \textit{assemby} de MIPS.}
+  \label{tab:assemby}
+  \begin{tabular}{@{}c|c@{}}
+    \lstinputlisting[linerange={1-17},basicstyle=\ttfamily\scriptsize,language=PHP]{../assembly/test.asm} &
+    \lstinputlisting[linerange={19-31},basicstyle=\ttfamily\scriptsize,language=PHP]{../assembly/test.asm}  \\
+  \end{tabular}
+
+  \vspace{0.2cm}
+  {\footnotesize Fonte: Elaborado pelo autor (2026)}
+\end{table}
+
+Incluído a programação de teste, não possui a geração das instruções em \textit{Hexadecimal} no DrMips. Foi codificado cada linha de instrução em \textit{Hexadecimal}, utilizado MARS via \textit{File $\to$ Dump Memory} no formato \textit{Hexadecimal Text} e salvado um dado \texttt{memfile.dat} para o ModelSim, que está na Listagem \ref{lst:memfile_dat} e Síntese no Quartus, foi os instruções manual um \texttt{memfile.mif} (\texttt{Memory Initialization File}), tem 256 posições por 32 bits, na Figura \ref{fig:memfile_mif}:
+
+
+% \lstinputlisting[xleftmargin=0.43\textwidth,caption={Instruções em \textit{Hexadecimal}.}, label={lst:memfile}]{../modelsim/memfile.dat}
+
+
+
+\begin{figure}[H]
+  \begin{minipage}[t]{0.495\textwidth}
+    \captionof{lstlisting}{\scriptsize Conteúdo do \texttt{memfile.dat}}
+    \label{lst:memfile_dat}
+    \lstinputlisting[xleftmargin={0.4\textwidth},basicstyle=\ttfamily\footnotesize]{../modelsim/memfile.dat}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.5\textwidth}
+    % \vspace{-0.2cm}
+    \centering
+    \captionof{figure}{\scriptsize Conteúdo do \texttt{memfile.mif}}
+    \label{fig:memfile_mif}
+    \includegraphics[width=\linewidth]{figuras/memfile_mif_cortado.pdf}
+  \end{minipage}
+
+  \centering
+  \vspace{0.3cm}
+  \footnotesize Fonte: Elaborado pelo autor (2026).
+\end{figure}
+
+Após carregar o \textit{Hexadecimal} na memória de instrução (\texttt{imem}), o banco de registradores exibe os valores \texttt{0x00000000}, expicado no Subsubseção \ref{subsubsec:refile}. Não possui instruções Tipo-I como \texttt{addi}. Foi utilizado manual os valores iniciais dos registradores, duas leituras de \texttt{regvalor.dat} (no ModelSim) e de \texttt{regvalor.mif} (no Quartus). Possui 32 posições por 32 bits como \texttt{\$s0 = mem(16)} para carregar na memória, conforme a Listagem \ref{lst:regfile_dat} e a Figura \ref{fig:regfile_mif}:
+
+\begin{figure}[H]
+  \begin{minipage}[t]{0.495\textwidth}
+    \captionof{lstlisting}{\scriptsize Conteúdo do \texttt{regvalor.dat}}
+    \label{lst:regfile_dat}
+    \lstinputlisting[xleftmargin={0.4\textwidth},basicstyle=\ttfamily\footnotesize,numbers=left,consecutivenumbers=false,linerange={1-2,16-20,31-32}]{../modelsim/regvalor.dat}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.5\textwidth}
+    \centering
+    \captionof{figure}{\scriptsize Conteúdo do \texttt{regvalor.mif}}
+    \label{fig:regfile_mif}
+    \includegraphics[width=\linewidth]{figuras/regvalor_mif_cortado.pdf}
+  \end{minipage}
+
+  \centering
+  \vspace{0.3cm}
+  \footnotesize Fonte: Elaborado pelo autor (2026).
+\end{figure}
 
 \section{Resultados} \label{sec:resultados}
 
@@ -240,14 +343,14 @@ Foi implementado o \texttt{regfile.vhd}, utilizado para carregar os valores inic
   \includegraphics[width=0.7\textwidth]{figuras/wave_ula.png}
   \includegraphics[width=0.7\textwidth]{figuras/wave_mips.png}
 
-  {\footnotesize Fonte:  Fonte: Elaborado pelo autor (2026) e \cite{ModelSim:2012}.}
+  {\footnotesize Fonte: Elaborado pelo autor (2026) e \cite{ModelSim:2012}.}
 \end{figure}
 
 \section{Conclusões}  \label{sec:conclusoes}
 
 
 
-
+% \pagebreak
 \bibliographystyle{sbc}
 \bibliography{referencias}
 
