@@ -12,16 +12,16 @@ add wave -noupdate -color Khaki -label WriteData -radix hexadecimal /tb_mips/Wri
 add wave -noupdate -color Magenta -label overflow -radix unsigned /tb_mips/overflow
 add wave -noupdate -color White -label zero -radix binary /tb_mips/zero
 add wave -noupdate -divider ULA
-add wave -noupdate -color Yellow -label ALUControl -radix binary /tb_mips/BUT/mainalu/ALUControl
-add wave -noupdate -color Salmon -label SrcA -radix hexadecimal /tb_mips/BUT/mainalu/SrcA
-add wave -noupdate -color Cyan -label SrcB -radix hexadecimal /tb_mips/BUT/mainalu/SrcB
-add wave -noupdate -color {Green Yellow} -label ALUResult -radix hexadecimal /tb_mips/BUT/mainalu/ALUResult
+add wave -noupdate -color Yellow -label ALUControl -radix binary /tb_mips/DUT/mainalu/ALUControl
+add wave -noupdate -color Salmon -label SrcA -radix hexadecimal /tb_mips/DUT/mainalu/SrcA
+add wave -noupdate -color Cyan -label SrcB -radix hexadecimal /tb_mips/DUT/mainalu/SrcB
+add wave -noupdate -color {Green Yellow} -label ALUResult -radix hexadecimal /tb_mips/DUT/mainalu/ALUResult
 add wave -noupdate -divider RegFile
-add wave -noupdate -color Green -label WE3 -radix binary /tb_mips/BUT/rf/WE3
-add wave -noupdate -color Salmon -label rA1 -radix hexadecimal /tb_mips/BUT/rf/rA1
-add wave -noupdate -color Cyan -label rA2 -radix hexadecimal /tb_mips/BUT/rf/rA2
-add wave -noupdate -color Red -label RD1 -radix hexadecimal /tb_mips/BUT/rf/RD1
-add wave -noupdate -color Blue -label RD2 -radix hexadecimal /tb_mips/BUT/rf/RD2
+add wave -noupdate -color Green -label WE3 -radix binary /tb_mips/DUT/rf/WE3
+add wave -noupdate -color Salmon -label rA1 -radix hexadecimal /tb_mips/DUT/rf/rA1
+add wave -noupdate -color Cyan -label rA2 -radix hexadecimal /tb_mips/DUT/rf/rA2
+add wave -noupdate -color Red -label RD1 -radix hexadecimal /tb_mips/DUT/rf/RD1
+add wave -noupdate -color Blue -label RD2 -radix hexadecimal /tb_mips/DUT/rf/RD2
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 1

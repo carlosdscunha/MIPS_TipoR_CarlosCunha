@@ -334,19 +334,69 @@ Após carregar o \textit{Hexadecimal} na memória de instrução (\texttt{imem})
   \footnotesize Fonte: Elaborado pelo autor (2026).
 \end{figure}
 
-\section{Resultados} \label{sec:resultados}
+\subsection{Estratégia de verificação com os \textit{testbenches}}
+
+Foi estratégia de verificação com o \texttt{tb\_alu}  e o \texttt{tb\_mips} para os \textit{testbenches}. Segue o tutorial de Configuração do \textit{TestBench} e ModelSim pelo docente. Conform nas Figuras \ref{lst:tb_alu} e \ref{lst:tb_mips}:
+
 
 \begin{figure}[H]
   \centering
-  \caption{Exibidos Waves.}
-  \label{fig:waves}
-  \includegraphics[width=0.7\textwidth]{figuras/wave_ula.png}
-  \includegraphics[width=0.7\textwidth]{figuras/wave_mips.png}
+  \caption{Verificação comportamental do \texttt{tb\_alu}}
+  \label{fig:inst1}
+  \includegraphics[width=.9\linewidth]{figuras/tb_alu.pdf}
 
-  {\footnotesize Fonte: Elaborado pelo autor (2026) e \cite{ModelSim:2012}.}
+  \vspace{0.3cm}
+  \caption{Verificação comportamental do \texttt{tb\_mips}}
+  \label{fig:tb_mips}
+  \includegraphics[width=.9\linewidth]{figuras/tb_mips.pdf}
+  \centering
+
+  \vspace{0.3cm}
+  \footnotesize Fonte: Elaborado pelo autor (2026).
 \end{figure}
 
-\section{Conclusões}  \label{sec:conclusoes}
+
+Foram adicionados a constante e os sinais zerados, e o \texttt{clk} foi fixado em 20/2 ns, conforme definido nas listagens \ref{lst:tb_alu} e \ref{lst:tb_mips}:
+
+\begin{figure}[H]
+  \begin{minipage}[t]{0.49\textwidth}
+    \captionof{lstlisting}{\scriptsize Trecho do \texttt{tb\_alu.vhd}}
+    \label{lst:tb_alu}
+    \lstinputlisting[basicstyle=\ttfamily\tiny,linerange={68-90}]{../testbench/tb_alu.vhd}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.5\textwidth}
+    \captionof{lstlisting}{\scriptsize Trecho do \texttt{tb\_mips.vhd}}
+    \label{lst:tb_mips}
+    \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={73-81}]{../testbench/tb_mips.vhd}
+  \end{minipage}
+
+  \centering
+  \vspace{0.3cm}
+  \footnotesize Fonte: Elaborado pelo autor (2026).
+\end{figure}
+
+\section{Resultados} \label{sec:resultados}
+
+\subsection{simulação no DrMIPS}
+
+
+% \begin{figure}[H]
+%   \centering
+%   \caption{Exibidos Waves.}
+%   \label{fig:waves}
+%   \includegraphics[width=0.7\textwidth]{figuras/wave_ula.png}
+%   \includegraphics[width=0.7\textwidth]{figuras/wave_mips.png}
+
+%   {\footnotesize Fonte: Elaborado pelo autor (2026) e \cite{ModelSim:2012}.}
+% \end{figure}
+
+
+
+
+
+
+% \section{Conclusões}  \label{sec:conclusoes}
 
 
 

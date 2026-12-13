@@ -57,7 +57,7 @@ architecture mips_arch of tb_mips is
 	end component;
 
 begin
-	BUT : mips
+	DUT : mips
 	port map(
 		-- list connections between master ports and signals
 		clk       => clk,
