@@ -58,20 +58,20 @@
 \maketitle
 
 \begin{resumo}
-  Durante os estudos sobre o processador MIPS uniciclo (\emph{single-cycle MIPS processor}) de Harris \& Harris e sobre a implementação em VHDL no Quartus com o docente Prof. Dr. Oscar Eduardo Anacona Mosquera, neste projeto final foi desenvolvido um processador MIPS uniciclo para instruções Tipo-R em VHDL, as entidades foram adaptadas do código do livro, e os erros dos códigos em VHDL do livro foram corrigidos. Foi verificada a simulação no ModelSim e no DrMIPS com a comparação de \emph{overflow}.
+  Durante os estudos sobre o processador MIPS uniciclo (\emph{single-cycle MIPS processor}) de Harris \& Harris e sobre a implementação em VHDL no Quartus com o docente Prof. Dr. Oscar Eduardo Anacona Mosquera, neste projeto final foi desenvolvido um processador MIPS uniciclo para instruções Tipo-R em VHDL. As entidades foram adaptadas do código do livro e os erros dos códigos em VHDL do livro foram corrigidos. Foi verificada a simulação no ModelSim e no DrMIPS com a comparação de \emph{overflow}.
 \end{resumo}
 
 
 \section{Metodologia} \label{sec:metodologia}
 
 \subsection{Ferramentas Utilizadas}
-No desenvolvimento para facilmente auxiliar implementar em VHDL, \textit{assemby} de MIPS, os \textit{testbenches} e visual um circuito. A finalidade as apresentadas a Tabela \ref{tab:ferramentas}:
+No desenvolvimento, para facilmente auxiliar a implementar em VHDL, o \textit{assembly} de MIPS, os \textit{testbenches} e visualizar um circuito, as finalidades estão apresentadas na Tabela \ref{tab:ferramentas}:
 
 \begin{table}[H]
   \centering
   \caption{Ferramentas utilizadas no desenvolvimento.}
   \label{tab:ferramentas}
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.145}
   \begin{tabularx}{\textwidth}{l c X}
     \hline
     \textbf{Ferramenta}  & \textbf{Versão} & \textbf{Descrição}                                                                                                                                                                  \\
@@ -95,13 +95,13 @@ No desenvolvimento para facilmente auxiliar implementar em VHDL, \textit{assemby
 
 \subsection{Dispositivo FPGA}
 
-Foram selecionados do dispositivo FPGA que suporte compilação em VHDL, tamanho bytes e  contado menos 256 de pinos no {Quartus II}, conforme a Tabela 2:
+Foi selecionado o dispositivo FPGA que suporte compilação em VHDL, tamanho em bytes e 256 pinos no {Quartus II}, conforme a Tabela \ref{tab:dispositivo}:
 
 \begin{table}[H]
   \centering
-  \caption{Incluido o dispositivo FPGA selecionado.}
+  \caption{Incluído o dispositivo FPGA selecionado.}
   \label{tab:dispositivo}
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.145}
   \begin{tabular}{rcl}
     \hline
     \textbf{Dispositivo}       &                & \textbf{Selecionado} \\
@@ -123,13 +123,13 @@ Foram selecionados do dispositivo FPGA que suporte compilação em VHDL, tamanho
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{table}
 
-\noindent Quando um dispositivo seleção errado, pode ser erros do compilação sem suporte em VHDL.
+\noindent Quando um dispositivo é selecionado errado, pode haver erros de compilação sem suporte em VHDL.
 
 \subsection{Arquitetura Proposta}
 
 
-Foi modificado datapath para Tipo-R, porque não utilizados Tipo-I, Tipo-J e outro (xor e sll). Então os componentes foram reduzidas e menos pinos,
-apresetando a Figura \ref{fig:4_estapas}:
+Foi modificado o datapath para Tipo-R, porque não foram utilizados Tipo-I, Tipo-J e outros (xor e sll). Então os componentes foram reduzidos e com menos pinos,
+apresentando a Figura \ref{fig:4_estapas}:
 \begin{figure}[H]
   \centering
   \caption{Datapath 4 etapas.}
@@ -140,16 +140,16 @@ apresetando a Figura \ref{fig:4_estapas}:
 \end{figure}
 
 \subsubsection{Decodificação ALU e Sinais de Controle}
-E decodificação de ALU, o \texttt{Instr} entrega 6 bits de \texttt{Funct} para  comparar nas portas lógicas a saída \texttt{ALUControl} de 3 bits, o caminho via ALU para calcular Aritmética ou Logica e sem reconhecido receber bits de \texttt{Funct} a saída (---), exemplo a Tabela \ref{tab:alucontrol}.
-A  sinais de controle foram pelo \texttt{Op} (0x000000), nada fazer executar a comparação nem o processo, foi implementação somente 6 bits de Tipo-R cada lógica do sinal para sempre manter sem muda lógica na \textit{Main} Decodificação, conforme a Tabela \ref{tab:sinais}:
+Na decodificação de ALU, o \texttt{Instr} entrega 6 bits de \texttt{Funct} para comparar nas portas lógicas a saída \texttt{ALUControl} de 3 bits, o caminho via ALU para calcular aritmética ou lógica e, sem reconhecer os bits de \texttt{Funct} recebidos, a saída é (---), exemplo na Tabela \ref{tab:alucontrol}.
+Os sinais de controle foram decodificados pelo \texttt{Op} (0x000000), sem executar a comparação nem o processo, foram implementados somente 6 bits de Tipo-R, com cada lógica do sinal sempre mantida sem mudar na \textit{Main} Decodificação, conforme a Tabela \ref{tab:sinais}:
 
 
-\begin{figure}[H]
+\begin{table}[H]
   \begin{minipage}[t]{0.5\linewidth}
     \centering
     \caption{\scriptsize Decodificação funct para ALUControl.}
     \label{tab:alucontrol}
-    \renewcommand{\arraystretch}{1.2}
+    \renewcommand{\arraystretch}{1.145}
     \begin{tabular}{rcl}
       \hline
       \textbf{Funct} & $\Rightarrow$ & \textbf{ALUControl} \\
@@ -174,12 +174,12 @@ A  sinais de controle foram pelo \texttt{Op} (0x000000), nada fazer executar a c
   \hfill
   \begin{minipage}[t]{0.49\linewidth}
     \centering
-    \caption{\scriptsize Decodificação sinais e logicas.}
+    \caption{\scriptsize Decodificação de sinais e lógicas.}
     \label{tab:sinais}
-    \renewcommand{\arraystretch}{1.2}
+    \renewcommand{\arraystretch}{1.145}
     \begin{tabular}{rcl}
       \hline
-      \textbf{Sinal} &              & \textbf{Logica} \\
+      \textbf{Sinal} &              & \textbf{Lógica} \\
       \hline
       \hline
       RegWrite       & $\Leftarrow$ & '1'             \\
@@ -199,23 +199,23 @@ A  sinais de controle foram pelo \texttt{Op} (0x000000), nada fazer executar a c
     \vspace{0.3cm}
     \footnotesize Fonte: Elaborado pelo autor (2026).
   \end{minipage}
-\end{figure}
+\end{table}
 
 
 
 \subsubsection{Alteração}
 
-Foi implementado a ALU com \textit{overflow} para as operações aritméticas (add e sub). As condições de \textit{\textit{overflow}} para adição e subtração foram encontradas na teoria do Patterson. Para que o detector de overflow bloqueie a escrita no banco de registradores, foi adicionado uma porta lógica (AND com entrada negada), \texttt{RegWrite and not Overflow}.
-As condições de \textit{overflow} foram verificadas em C rápido antes implementar em HVDL, traduzido C em VHDL as Listagens \ref{lst:overflow_c} e \ref{lst:overflow_vhd}, conforme a Tabela \ref{tab:overflow}:
+Foi implementada a ALU com \textit{overflow} para as operações aritméticas (add e sub). As condições de \textit{overflow} para adição e subtração foram encontradas na teoria do Patterson. Para que o detector de \textit{overflow} bloqueie a escrita no banco de registradores, foi adicionada uma porta lógica (AND com entrada negada), \texttt{RegWrite and not Overflow}.
+As condições de \textit{overflow} foram verificadas em C rápido antes de implementar em VHDL, traduzido o C em VHDL nas Listagens \ref{lst:overflow_c} e \ref{lst:overflow_vhd}, conforme a Tabela \ref{tab:overflow}:
 
 \begin{table}[H]
   \centering
   \caption{Condições de \textit{overflow} para adição e subtração.}
   \label{tab:overflow}
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.145}
   \begin{tabular}{c|ccc}
     \hline
-    \textbf{Operação} & \textbf{Operação A} & \textbf{Operação B} & \textbf{Resultado indicando \textit{overflow}} \\
+    \textbf{Operação} & \textbf{Operando A} & \textbf{Operando B} & \textbf{Resultado indicando \textit{overflow}} \\
     \hline
     \hline
     $A + B$           & $\geq 0$            & $\geq 0$            & $< 0$                                          \\
@@ -232,22 +232,22 @@ As condições de \textit{overflow} foram verificadas em C rápido antes impleme
   {\footnotesize Fonte: \cite[fig. 3.2]{Patterson:2017}.}
 \end{table}
 
-\lstinputlisting[caption={Detectação de \textit{overflow} em C.},frame=tb, label={lst:overflow_c}, linerange={16-24},language=C]{figuras/overflow.c}
-\lstinputlisting[caption={Traduzido C em VHDL.},frame=tb, label={lst:overflow_vhd}, linerange={48-58},language=VHDL]{../vhdl/alu.vhd}
+\lstinputlisting[caption={Detecção de \textit{overflow} em C.}, label={lst:overflow_c}, linerange={16-24},language=C]{figuras/overflow.c}
+\lstinputlisting[caption={Traduzido C em VHDL.}, label={lst:overflow_vhd}, linerange={48-58},language=VHDL]{../vhdl/alu.vhd}
 
-\noindent Foi implementado o \texttt{regfile.vhd}, utilizado para carregar os valores iniciais dos registradores, assim como o \texttt{imem.vhd}. Utilizada a entrada \texttt{rst = '1'} ativo em nível High para zerar o PC e os registradores (\texttt{0x00000000}).
+\noindent Foi implementado o \texttt{regfile.vhd}, utilizado para carregar os valores iniciais dos registradores, assim como o \texttt{imem.vhd}. Utilizada a entrada \texttt{rst = '1'} ativa em nível High para zerar o PC e os registradores (\texttt{0x00000000}).
 \label{subsubsec:refile}
 
 
 
 \subsubsection{Implementação em VHDL}
 
-A hierarquia de instâncias foi diferente da hierarquia do \cite{Harris:2013}, porque as portas de saída da entidade do mips estão conectadas nas instâncias dos componentes, mas pode exibir erro de compilação. Testamos \texttt{buffer} na porta da entidade sem erro no Quartus, mas na simulação do ModelSim falhou. Não podemos utilizar \texttt{buffer} sem porta de saída no \texttt{testbench}. Foram utilizados novos sinais com nomes de portas como ``\texttt{S}nome'', com o mesmo nome da porta da entidade do \texttt{mips}. As instâncias estão a Listagem \ref{lst:hierarquia}:
+A hierarquia de instâncias foi diferente da hierarquia do \cite{Harris:2013}, porque as portas de saída da entidade do mips estão conectadas nas instâncias dos componentes, mas pode exibir erro de compilação. Testamos \texttt{buffer} na porta da entidade sem erro no Quartus, mas na simulação do ModelSim falhou. Não podemos utilizar \texttt{buffer} sem porta de saída no \texttt{testbench}. Foram utilizados novos sinais com nomes de portas como ``\texttt{S}nome'', com o mesmo nome da porta da entidade do \texttt{mips}. As instâncias estão na Listagem \ref{lst:hierarquia}:
 \lstinputlisting[caption={A hierarquia de instâncias.}, label={lst:hierarquia},basicstyle=\ttfamily\scriptsize]{figuras/hirarquia_instancias.txt}
 
 
 
-\noindent As portas das entidades foram declaradas estão a Tabela \ref{tab:entidades}:
+\noindent As portas das entidades declaradas estão na Tabela \ref{tab:entidades}:
 \begin{table}[H]
   \centering
   \caption{As entidades.}
@@ -255,7 +255,7 @@ A hierarquia de instâncias foi diferente da hierarquia do \cite{Harris:2013}, p
   % \renewcommand{\arraystretch}{1.5}
   \begin{tabular}{c|l}
     \hline
-    \textbf{Nome}                     & \textbf{Porta do Entidade}                                                                               \\
+    \textbf{Nome}                     & \textbf{Porta da Entidade}                                                                               \\
     \hline
     \hline
     \ttfamily\footnotesize mips       & \lstinputlisting[basicstyle=\ttfamily\scriptsize,linerange={6-10},language=VHDL]{../vhdl/mips.vhd}       \\
@@ -284,7 +284,7 @@ A hierarquia de instâncias foi diferente da hierarquia do \cite{Harris:2013}, p
 
 \subsubsection{Programa de Teste}
 
-Foi implementado o código em \textit{assembly} de MIPS e as instruções utilizadas (add, sub, and e or). Foi utilizado o DrMIPS sem necessiria de Tipo-I e J nem outros (sll e xor), apresentado a Listagem \ref{tab:assemby}:
+Foi implementado o código em \textit{assembly} de MIPS e as instruções utilizadas (add, sub, and e or). Foi utilizado o DrMIPS sem necessidade de Tipo-I e J nem outros (sll e xor), apresentado na Listagem \ref{tab:assemby}:
 
 \begin{table}[H]
   \centering
@@ -300,7 +300,7 @@ Foi implementado o código em \textit{assembly} de MIPS e as instruções utiliz
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{table}
 
-\noindent Incluído a programação de teste, não possui a geração das instruções em \textit{Hexadecimal} no DrMIPS. Foi codificado cada linha de instrução em \textit{Hexadecimal}, utilizado MARS via \textit{File $\to$ Dump Memory} no formato \textit{Hexadecimal Text} e salvado um dado \texttt{memfile.dat} para o ModelSim, que está a Listagem \ref{lst:memfile_dat} e Síntese no Quartus, foi os instruções manual um \texttt{memfile.mif} (\texttt{Memory Initialization File}), tem 256 posições por 32 bits, a Figura \ref{fig:memfile_mif}:
+\noindent Incluída a programação de teste, não possui a geração das instruções em \textit{Hexadecimal} no DrMIPS. Foi codificada cada linha de instrução em \textit{Hexadecimal}, utilizado MARS via \textit{File $\to$ Dump Memory} no formato \textit{Hexadecimal Text} e salvo um dado \texttt{memfile.dat} para o ModelSim, que está na Listagem \ref{lst:memfile_dat}, e, na Síntese no Quartus, as instruções foram copiadas manualmente do \texttt{memfile.dat} para um \texttt{memfile.mif} (\texttt{Memory Initialization File}), que tem 256 posições por 32 bits, na Figura \ref{fig:memfile_mif}:
 
 
 % \lstinputlisting[xleftmargin=0.43\textwidth,caption={Instruções em \textit{Hexadecimal}.}, label={lst:memfile}]{../modelsim/memfile.dat}
@@ -327,7 +327,7 @@ Foi implementado o código em \textit{assembly} de MIPS e as instruções utiliz
   \footnotesize Fonte: Elaborado pelo autor (2026).
 \end{figure}
 
-\noindent Após carregar o \textit{Hexadecimal} na memória de instrução (\texttt{imem}), o banco de registradores exibe os valores \texttt{0x00000000}, expicado no Subsubseção \ref{subsubsec:refile}. Não possui instruções Tipo-I como \texttt{addi}. Foi utilizado manual os valores iniciais dos registradores, duas leituras de \texttt{regvalor.dat} (no ModelSim) e de \texttt{regvalor.mif} (no Quartus). Possui 32 posições por 32 bits como \texttt{\$s0 = mem(16)} para carregar na memória, conforme a Listagem \ref{lst:regfile_dat} e a Figura \ref{fig:regfile_mif}:
+\noindent Após carregar o \textit{Hexadecimal} na memória de instrução (\texttt{imem}), o banco de registradores exibe os valores \texttt{0x00000000}, explicado na Subsubseção \ref{subsubsec:refile}. Não possui instruções Tipo-I como \texttt{addi}. Foram utilizados manualmente os valores iniciais dos registradores, duas leituras de \texttt{regvalor.dat} (no ModelSim) e de \texttt{regvalor.mif} (no Quartus). Possui 32 posições por 32 bits como \texttt{\$s0 = mem(16)} para carregar na memória, conforme a Listagem \ref{lst:regfile_dat} e a Figura \ref{fig:regfile_mif}:
 
 \begin{figure}[H]
   \begin{minipage}[t]{0.495\textwidth}
@@ -350,7 +350,7 @@ Foi implementado o código em \textit{assembly} de MIPS e as instruções utiliz
 
 \subsection{Estratégia de verificação com os \textit{testbenches}}
 
-Foi estratégia de verificação com o \texttt{tb\_mips} para os \textit{testbenches}. Segue o tutorial de Configuração do \textit{TestBench} e ModelSim pelo docente. Conforme a Figura \ref{lst:tb_mips}:
+Foi feita a estratégia de verificação com o \texttt{tb\_mips} para os \textit{testbenches}. Segue o tutorial de Configuração do \textit{TestBench} e ModelSim do docente, conforme a Figura \ref{fig:tb_mips}:
 
 
 \begin{figure}[H]
@@ -364,7 +364,7 @@ Foi estratégia de verificação com o \texttt{tb\_mips} para os \textit{testben
 \end{figure}
 
 
-\noindent Foram adicionados a constante e os sinais zerados, e o \texttt{clk} foi fixado em 20/2 ns, conforme definido as Listagens \ref{lst:tb_alu} e \ref{lst:tb_mips}:
+\noindent Foram adicionados a constante e os sinais zerados, e o \texttt{clk} foi fixado em 20/2 ns, conforme definido nas Listagens \ref{lst:tb_alu} e \ref{lst:tb_mips}:
 
 \begin{figure}[H]
   \begin{minipage}[t]{0.49\textwidth}
@@ -387,7 +387,7 @@ Foi estratégia de verificação com o \texttt{tb\_mips} para os \textit{testben
 \section{Resultados} \label{sec:resultados}
 
 \subsection{Simulação no DrMIPS}
-Foi incluída a simulação no DrMIPS, com as janelas internas com o código de máquina, montado com endereço na memória e \textit{Hexadecimal} das instruções, datapath da primeira execução e tabela com os valores iniciais dos registradores mesmo \texttt{regvalor.dat}. Todos exibem formato \textit{Hexadecimal}, pode ser observado a Figura \ref{fig:drmIPS}.
+Foi incluída a simulação no DrMIPS, com as janelas internas com o código de máquina, montado com endereço na memória e \textit{Hexadecimal} das instruções, datapath da primeira execução e tabela com os valores iniciais dos registradores, os mesmos do \texttt{regvalor.dat}. Todos exibem formato \textit{Hexadecimal}, como pode ser observado na Figura \ref{fig:drmIPS}.
 
 \begin{figure}[H]
   \centering
@@ -399,11 +399,11 @@ Foi incluída a simulação no DrMIPS, com as janelas internas com o código de 
 \end{figure}
 
 \subsection{Simulação no ModelSim}
-Após configurar o \textit{Testbench}, descomente nos códigos para carregar os arquivos \texttt{.dat} no \texttt{imem.vhd} e \texttt{regfile.vhd}. Lançado o \texttt{Tools $\to$ RTL Simulation}, que abriu no ModelSim. Já ajustado no \texttt{wave.do} a forma de onda completa na Subseção \ref{subsec:comparacao}. O resultado das formas de onda das portas da entidade de topo mips a Figura \ref{fig:wave_mips}:
+Após configurar o \textit{Testbench}, descomentado nos códigos para carregar os arquivos \texttt{.dat} no \texttt{imem.vhd} e \texttt{regfile.vhd}. Lançado o \texttt{Tools $\to$ RTL Simulation}, que abriu no ModelSim. Já ajustada no \texttt{wave.do} a forma de onda completa. O resultado das formas de onda das portas da entidade de topo mips está na Figura \ref{fig:wave_mips}:
 
 \begin{figure}[H]
   \centering
-  \caption{Resultado de onda as portas da entidade de topo \texttt{mips}.}
+  \caption{Resultado de onda das portas da entidade de topo \texttt{mips}.}
   \label{fig:wave_mips}
   \includegraphics[width=\linewidth]{figuras/wave_mips.png}
 
@@ -413,28 +413,28 @@ Após configurar o \textit{Testbench}, descomente nos códigos para carregar os 
 
 \subsection{Síntese no Quartus}
 
-A síntese da compilação completa foi bem-sucedida, exibe sem erros e apenas \texttt{(19 warnings)}, conforme a Tabela \ref{tab:mensagem}. O relatório de recursos lógicos foi baixo, utilizou menos registradores e utilizou 132 pinos (84\%) no \textit{Flow Summary} a Tabela \ref{tab:flow_summary}:
+A síntese da compilação completa foi bem-sucedida, exibe sem erros e com apenas \texttt{(19 warnings)}, conforme a Tabela \ref{tab:mensagem}. O utilização de recursos lógicos foi baixo, utilizou menos registradores e utilizou 132 pinos (84\%) no \textit{Flow Summary} da Tabela \ref{tab:flow_summary}:
 
 \begin{table}[H]
   \centering
   \caption{Mensagens de aviso do Quartus II.}
   \label{tab:mensagem}
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.145}
   \begin{tabularx}{\textwidth}{l c X}
     \hline
-    \textbf{Estado}           & \textbf{Contação} & \textbf{Descrição}                                                                                                                                                         \\
+    \textbf{Estado}           & \textbf{Contagem} & \textbf{Descrição}                                                                                                                                                         \\
     \hline
     \hline
-    \textit{Error}            & 0                 & nenhum dos erros.                                                                                                                                                          \\
+    \textit{Error}            & 0                 & nenhum erro.                                                                                                                                                               \\
     \hline
-    \textit{Critical Warning} & 5                 & Não atribuições exatas de localização de pinos para 132 pinos de um total de 132 pinos. Requisito de temporização não atendido.                                            \\
+    \textit{Critical Warning} & 5                 & Não há atribuições exatas de localização de pinos para 132 pinos de um total de 132 pinos. Requisito de temporização não atendido.                                         \\
     \hline
-    \textit{Warning}          & 10                & Apenas duas portas \texttt{MemtoReg} e \texttt{MemWriter} assinadas nunca foram lidas. Um sinal de declaração do \texttt{RAM} sem valor inicial e outros nada importantes. \\
+    \textit{Warning}          & 10                & Apenas duas portas \texttt{MemtoReg} e \texttt{MemWrite} atribuídas nunca foram lidas. Um sinal de declaração da \texttt{RAM} sem valor inicial e outros nada importantes. \\
     \hline
   \end{tabularx}
 
   \vspace{0.2cm}
-  {\footnotesize Fonte: Tradução do Google e corrigido pelo autor (2026).}
+  {\footnotesize Fonte: Tradução do Google, corrigida pelo autor (2026).}
 \end{table}
 
 \begin{table}[H]
@@ -475,11 +475,11 @@ A síntese da compilação completa foi bem-sucedida, exibe sem erros e apenas \
 \end{table}
 
 \noindent A frequência máxima (\texttt{Fmax}) estimada pelo (\textit{TimeQuest Timing Analyzer / Slow Model / Fmax Summary}) foi de 88,14 MHz de \texttt{clk}.
-O esquemático gerado pelo RTL Viewer pode ser observado com \textit{zoom} a Figura \ref{fig:rtl_viewer}:
+O esquemático gerado pelo RTL Viewer pode ser observado com \textit{zoom} na Figura \ref{fig:rtl_viewer}:
 
 \begin{figure}[H]
   \centering
-  \caption{Resultado de RTL \textit{Viewer}.}
+  \caption{Resultado do RTL \textit{Viewer}.}
   \label{fig:rtl_viewer}
   \includegraphics[width=\linewidth]{figuras/mips_filter_cortado.pdf}
 
@@ -497,7 +497,7 @@ Foi verificado o \textit{overflow} para comparar cada registrador de destino, ob
   \centering
   \caption{\scriptsize Comparação de cada registrador de destino obtido no ModelSim e no DrMIPS.}
   \label{tab:comparacao}
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.145}
   \begin{tabular}{lccc}
     \hline
     \textbf{Registrador} & \textbf{Esperado} & \textbf{\textcolor{mygreen}{ModelSim}} & \textbf{\textcolor{mygred}{DrMIPS}} \\
@@ -522,10 +522,19 @@ Foi verificado o \textit{overflow} para comparar cada registrador de destino, ob
 \end{table}
 
 
+\section{Conclusões}  \label{sec:conclusoes}
 
+O objetivo foi cumprido, e durante o desenvolvimento, nos estudos dos livros e da disciplina de Arquitetura de Computadores, gostei muito do que foi aprendido neste projeto. Foi verificado que não havia nada faltando nem erro de compilação no Quartus. O problema foi resolvido por causa do tutorial do docente, sem ficar dúvida. Foi utilizada Inteligência Artificial apenas para revisar o texto deste relatório, porque o autor possui o português escrito como uma segunda língua, como pessoa surda.
 
-% \section{Conclusões}  \label{sec:conclusoes}
+Este projeto é de simulação, antes de construir em FPGA física, portanto o próximo é construir de verdade.
 
+\section{Declaração de Uso de Inteligência Artificial}
+\begin{itemize}
+  \item \textbf{Data:} 11 a 14 de dezembro de 2026;
+  \item \textbf{Ferramenta:} \textit{Claude Code}, modelo \texttt{Claude Opus 5.5} \cite{AnthropicClaude:2026};
+  \item \textbf{Objetivo de revisadas:} correção ortográfica, gramatical, pouco pontuação e clareza de trechos escrito pelo autor. A revisão não mudou o sentido técnico do texto, que antes tinha rejeitado;
+  \item \textbf{Seções de revisadas:} menos Declaração de Uso de Inteligência Artificial.
+\end{itemize}
 
 
 \pagebreak
