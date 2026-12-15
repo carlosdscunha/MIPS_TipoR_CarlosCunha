@@ -1,4 +1,4 @@
-# projeto_final_arquitetura
+# MIPS_TipoR_CarlosCunha
 
 ## Integrante: CARLOS DANIEL SANTANA CUNHA - 202421901003
 
