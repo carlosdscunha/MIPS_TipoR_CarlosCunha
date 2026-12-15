@@ -65,14 +65,14 @@ begin
 		Zero       => Zero
 	);
 
-	ALUControl <= "010",            -- 1 - add s/ over
+	ALUControl <= "010",            -- 1 - add s/ overflow
 		"110" after 1 * (clk_period/2), -- 2 - sub s/ overflow
 		"010" after 2 * (clk_period/2), -- 3 - add c/ overflow
 		"110" after 3 * (clk_period/2), -- 4 - sub c/ overflow
 		"010" after 4 * (clk_period/2), -- 5 - $zero
 		"001" after 5 * (clk_period/2), -- 6 - or
 		"000" after 6 * (clk_period/2); -- 7 - and
-
+	-- ...
 	SrcA <= X"00000001",
 		X"00000001" after 1 * (clk_period/2),
 		X"7FFFFFFF" after 2 * (clk_period/2),
